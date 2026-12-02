@@ -45,6 +45,86 @@
 @media(max-width:1000px){.nav{gap:20px}.tools{gap:14px}.copy{width:42%}.journey{right:2%}.sign strong{font-size:56px}}
 @media(max-width:760px){.header{height:70px;padding:0 5%}.logo{min-width:130px}.logo strong{font-size:29px}.logo small{font-size:7px}.nav{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 6%;background:#0c1b3b;flex-direction:column;align-items:flex-start;gap:4px}.nav.open{display:flex}.nav a{height:38px}.tools{gap:12px}.tool{font-size:23px}.enquire{padding:11px 14px;font-size:11px}.hamb{display:block}.hero{min-height:850px;height:100svh}.store{left:3%;right:-20%;top:27%;height:65%}.store-side{left:0;top:33%;height:58%;width:18%}.sign{left:16%;right:-12%;top:29%;height:27%}.sign strong{font-size:clamp(35px,9vw,58px)}.glassfront{left:16%;right:-12%;top:57%;bottom:9%}.copy{left:6%;top:17%;width:88%;max-width:450px}.copy h1{font-size:clamp(39px,10vw,54px);margin:17px 0 12px}.copy p{font-size:14px;max-width:340px}.eyebrow{font-size:10px;letter-spacing:3px}.eyebrow:after{margin-top:12px}.hero-actions{gap:16px;margin-top:18px}.cta{padding:13px 18px;font-size:12px}.watch{font-size:11px}.play{width:35px;height:35px}.hero-shade{background:linear-gradient(180deg,#07152de8 0%,#07152dbb 39%,#07152d11 75%),linear-gradient(90deg,#07152d66,transparent)}.journey{display:none}.scrollcue{bottom:12px}.section{padding:75px 6%;min-height:auto}.showroom{grid-template-columns:1fr}.room{height:380px}.collections{grid-template-columns:repeat(2,1fr);gap:12px}.productvisual{height:190px}.collection h3{font-size:14px;padding:13px}.featuregrid{grid-template-columns:repeat(2,1fr)}.feature{padding:18px;min-height:175px}.projects{grid-template-columns:1fr 1fr}.project{height:220px}.contact{display:block;padding:55px 7%}.contact .cta{margin-top:24px}.footer{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:430px){.tools .tool:first-child{display:none}.enquire{padding:10px 11px}.hero{min-height:790px}.store{top:32%;height:60%}.sign{top:34%;height:23%}.glassfront{top:57%;bottom:10%}.copy{top:17%}.copy h1{font-size:42px}.watch{gap:7px}.collections{gap:9px}.productvisual{height:160px}.productdoor{width:48%}.featuregrid{gap:9px}.projects{grid-template-columns:1fr}.project{height:230px}.footer{grid-template-columns:1fr}}
+
+/* Robust portrait/tablet layout: some Android in-app browsers report a wider CSS viewport than the physical screen. */
+@media (orientation:portrait) and (max-width:1100px){
+ .header{height:68px;padding:0 5%;background:linear-gradient(180deg,#081630ed,#08163099)}
+ .logo{min-width:0;align-items:flex-start}
+ .logo small{font-size:7px;letter-spacing:0}
+ .logo strong{font-size:29px;letter-spacing:-2px}
+ .nav{display:none;position:absolute;top:68px;left:0;right:0;padding:16px 6%;background:#0c1b3bf5;backdrop-filter:blur(14px);flex-direction:column;align-items:stretch;gap:0}
+ .nav.open{display:flex}
+ .nav a{height:44px;font-size:14px;border-bottom:1px solid #ffffff18}
+ .tools{gap:12px}
+ .tools .tool{font-size:22px}
+ .tools .tool:first-child{display:none}
+ .enquire{padding:10px 13px;font-size:11px;white-space:nowrap}
+ .hamb{display:block;font-size:25px;padding:4px}
+ .hero{height:auto;min-height:940px;min-height:100svh;overflow:hidden}
+ .building{inset:0}
+ .store{left:2%;right:-8%;top:43%;height:51%}
+ .store-side{left:0;top:46%;height:45%;width:15%}
+ .sign{left:10%;right:0;top:46%;height:18%;border-width:4px}
+ .sign small{font-size:10px}
+ .sign strong{font-size:clamp(39px,8vw,68px);letter-spacing:-3px;-webkit-text-stroke:1.3px white}
+ .lightstrip{top:64%;left:9%;right:0;height:3px}
+ .glassfront{left:10%;right:0;top:65%;bottom:8%;border-width:5px;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .glasspanel{border-right-width:3px;padding-bottom:9%}
+ .displaydoor{width:58%;height:61%;border-width:3px}
+ .displaydoor:before,.displaydoor:after{border-width:1px}
+ .reception{left:39%;width:23%;bottom:9%;height:9%}
+ .steps{left:5%;right:0;height:8%}
+ .plants{width:8%;height:12%;bottom:8%}
+ .plant1{left:4%}.plant2{right:3%}
+ .hero-shade{background:linear-gradient(180deg,#07152df2 0%,#07152ddf 36%,#07152d55 59%,#07152d20 100%)}
+ .copy{left:6%;top:14%;width:88%;max-width:620px}
+ .eyebrow{font-size:10px;letter-spacing:3px}
+ .eyebrow:after{margin-top:12px;width:48px}
+ .copy h1{font-size:clamp(38px,7.5vw,58px);line-height:1.04;letter-spacing:-1.8px;margin:15px 0 12px}
+ .copy p{font-size:14px;line-height:1.55;max-width:430px}
+ .hero-actions{gap:14px;margin-top:18px;flex-wrap:wrap}
+ .cta{padding:13px 18px;font-size:12px}
+ .watch{font-size:11px;gap:8px}
+ .play{width:34px;height:34px}
+ .journey{display:none}
+ .scrollcue{bottom:12px;font-size:11px}
+ .mouse{width:18px;height:30px}
+ .section{padding:74px 6%;min-height:auto}
+ .showroom{grid-template-columns:1fr;gap:28px}
+ .room{height:390px}
+ .collections{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .productvisual{height:190px}
+ .collection h3{font-size:14px;padding:13px}
+ .featuregrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .feature{padding:18px;min-height:165px}
+ .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .project{height:220px}
+ .contact{display:block;padding:55px 7%}
+ .contact .cta{margin-top:22px}
+ .footer{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+}
+@media (orientation:portrait) and (max-width:520px){
+ .hero{min-height:900px}
+ .copy{top:13%}
+ .copy h1{font-size:clamp(36px,9vw,48px)}
+ .copy p{font-size:13px;max-width:330px}
+ .hero-actions{gap:10px}
+ .watch{font-size:10px}
+ .sign{top:47%;height:17%}
+ .sign strong{font-size:clamp(34px,9vw,48px)}
+ .glassfront{top:64%;bottom:9%}
+ .displaydoor{width:62%;height:58%}
+ .room{height:330px}
+ .collections{gap:9px}
+ .productvisual{height:155px}
+ .collection h3{font-size:12px;padding:11px}
+ .featuregrid{gap:8px}
+ .feature{padding:15px;min-height:150px}
+ .projects{grid-template-columns:1fr}
+ .project{height:220px}
+ .footer{grid-template-columns:1fr}
+}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
