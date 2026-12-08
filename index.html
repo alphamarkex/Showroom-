@@ -20,11 +20,16 @@ a{color:inherit;text-decoration:none}
 .mobile-menu span{display:block;height:2px;width:16px;background:#fff;margin:3px auto;border-radius:3px;transition:transform .25s,opacity .25s}
 .pill.menu-open .mobile-menu span:first-child{transform:translateY(5px) rotate(45deg)}.pill.menu-open .mobile-menu span:nth-child(2){opacity:0}.pill.menu-open .mobile-menu span:last-child{transform:translateY(-5px) rotate(-45deg)}
 .progress-track{position:fixed;z-index:95;left:0;top:0;width:100%;height:3px;background:#ffffff20}.progress-track span{display:block;height:100%;width:0;background:var(--cyan);box-shadow:0 0 12px #00d5e4;transform-origin:left}
-.chapter{position:relative;min-height:112svh;min-height:112vh;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#101322;--travel:0;--wipe:1}
-.chapter-media{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;object-position:center 52%;z-index:-2;will-change:transform,filter;transform:scale(calc(1.02 + var(--travel)*.38)) translate3d(0,calc(5% - var(--travel)*10%),0);filter:saturate(calc(.88 + var(--travel)*.2)) contrast(1.06) brightness(calc(.78 + var(--travel)*.22));transition:filter .18s linear}
-.chapter.is-active .chapter-media{filter:saturate(1.08) contrast(1.06) brightness(1)}
+.cinematic-stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#090b17;pointer-events:none}
+.cinematic-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;opacity:0;transform:scale(1.12) translate3d(0,2%,0);filter:brightness(.78) saturate(.92);will-change:opacity,transform;transition:opacity 1.25s cubic-bezier(.22,.61,.36,1),transform 3.2s cubic-bezier(.16,1,.3,1),filter 1.4s}
+.cinematic-stage img.is-visible{opacity:1;transform:scale(1.015) translate3d(0,0,0);filter:brightness(1) saturate(1.04)}
+main#showroom{position:relative;z-index:1}
+.chapter{position:relative;min-height:112svh;min-height:112vh;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:transparent;--travel:0;--wipe:1}
+.chapter-media{display:none}
 .chapter:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,7,22,.86),rgba(3,7,22,.61) 36%,rgba(3,7,22,.12) 78%),linear-gradient(0deg,rgba(3,7,22,.55),transparent 45%,rgba(3,7,22,.24))}
-.chapter:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(228,194,143,.18) 50%,rgba(255,255,255,.10) 52%,transparent 65%);clip-path:inset(0 calc((1 - var(--travel))*100%) 0 0);opacity:.8;mix-blend-mode:screen}
+.chapter:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(228,194,143,.18) 50%,rgba(255,255,255,.10) 52%,transparent 65%);opacity:0;transition:opacity .8s ease;mix-blend-mode:screen}
+.chapter.is-active:after{opacity:.7}
+.chapter-copy{position:relative;z-index:2}
 .chapter-copy{width:min(690px,calc(100% - 48px));margin-left:clamp(24px,8vw,130px);padding:142px 0 120px;opacity:.15;transform:translate3d(0,68px,0) scale(.97);transition:opacity .8s ease,transform 1.15s cubic-bezier(.16,1,.3,1)}
 .chapter.is-active .chapter-copy{opacity:1;transform:translate3d(0,0,0) scale(1)}
 .chapter-copy .kicker,.chapter-copy h1,.chapter-copy h2,.chapter-copy>p:not(.kicker),.chapter-points,.chapter-actions{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
@@ -48,10 +53,10 @@ a{color:inherit;text-decoration:none}
 .cta.secondary{background:#ffffff18;border:1px solid #ffffff75;color:#fff;backdrop-filter:blur(10px)}
 .chapter-index{position:absolute;right:clamp(22px,5vw,72px);bottom:34px;font-size:11px;letter-spacing:.2em;color:#ffffffb8;z-index:3}
 .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:10px;z-index:3;white-space:nowrap}.scroll-hint b{font-size:23px;font-weight:400;animation:nudge 1.5s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(7px)}}
-.chapter.hero{min-height:100svh;min-height:100vh}.hero .chapter-copy{opacity:1;transform:none}.hero .chapter-copy .kicker,.hero .chapter-copy h1,.hero .chapter-copy>p:not(.kicker),.hero .chapter-points,.hero .chapter-actions{opacity:1;transform:none}.hero .chapter-media{transform:scale(1.06)}.hero:before{background:linear-gradient(90deg,rgba(3,7,22,.88),rgba(3,7,22,.55) 42%,rgba(3,7,22,.08) 80%),linear-gradient(0deg,rgba(3,7,22,.52),transparent 48%,rgba(3,7,22,.22))}
+.chapter.hero{min-height:100svh;min-height:100vh}.hero .chapter-copy{opacity:1;transform:none}.hero .chapter-copy .kicker,.hero .chapter-copy h1,.hero .chapter-copy>p:not(.kicker),.hero .chapter-points,.hero .chapter-actions{opacity:1;transform:none}.hero:before{background:linear-gradient(90deg,rgba(3,7,22,.88),rgba(3,7,22,.55) 42%,rgba(3,7,22,.08) 80%),linear-gradient(0deg,rgba(3,7,22,.52),transparent 48%,rgba(3,7,22,.22))}
 .end-panel{background:linear-gradient(135deg,#171a55,#080b1b);padding:90px 24px;text-align:center}.end-panel h2{font:800 clamp(34px,5vw,62px)/1.05 Manrope;margin:0 auto 18px;max-width:800px}.end-panel p{max-width:650px;margin:0 auto;color:#d7d9eb;line-height:1.8}.end-panel .chapter-actions{justify-content:center}
 @media(max-width:760px){
- html{scroll-snap-type:y proximity;scroll-padding-top:64px}
+ html{scroll-snap-type:none;scroll-padding-top:64px;-webkit-overflow-scrolling:touch}
  .pill{top:calc(8px + env(safe-area-inset-top,0px));width:calc(100% - 18px);justify-content:space-between;padding:5px 6px 5px 10px;gap:7px}
  .pill-logo img{height:21px;max-width:100px;margin-right:0}
  .pill-links{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;padding:9px;border-radius:18px;background:rgba(17,20,66,.96);border:1px solid #ffffff25;box-shadow:0 14px 36px #0008;backdrop-filter:blur(20px);flex-direction:column;align-items:stretch;gap:3px}
@@ -59,8 +64,8 @@ a{color:inherit;text-decoration:none}
  .pill-links a{padding:12px 14px;font-size:13px}
  .pill-cta{margin-left:auto;padding:9px 13px;font-size:11px}
  .mobile-menu{display:block;flex:none}
- .chapter{min-height:100svh;min-height:100vh;align-items:flex-end;scroll-snap-align:start;scroll-snap-stop:normal}
- .chapter-media{object-position:center center;inset:-5%;width:110%;height:110%}
+ .chapter{min-height:100svh;min-height:100vh;align-items:flex-end;scroll-snap-align:none}
+ .cinematic-stage img{object-position:58% center;transition:opacity 1.05s cubic-bezier(.22,.61,.36,1),transform 2.8s cubic-bezier(.16,1,.3,1),filter 1.2s}
  .chapter:before{background:linear-gradient(0deg,rgba(3,7,22,.94),rgba(3,7,22,.72) 43%,rgba(3,7,22,.12) 100%)}
  .chapter-copy{width:calc(100% - 36px);margin:0 18px;padding:0 0 90px;opacity:.15}
  .chapter h1,.chapter h2{font-size:clamp(34px,8.7vw,48px);line-height:1.02;max-width:100%;margin-bottom:12px}
@@ -76,10 +81,10 @@ a{color:inherit;text-decoration:none}
 @media(max-height:740px) and (max-width:760px){.chapter{min-height:112svh;min-height:112vh}.chapter-copy{padding-bottom:88px}.chapter h1,.chapter h2{font-size:clamp(31px,7.5vw,42px)}.chapter-copy>p:not(.kicker){font-size:12px;line-height:1.45}.chapter-points{margin-top:10px}.chapter-actions{margin-top:11px}}
 @media(orientation:landscape) and (max-width:900px){.chapter{min-height:130svh;min-height:130vh}.chapter-copy{max-width:58%;padding-bottom:88px}.chapter h1,.chapter h2{font-size:clamp(30px,5vw,46px)}.chapter-copy>p:not(.kicker){font-size:12px;line-height:1.45}}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chapter-media,.chapter-copy,.chapter-copy .kicker,.chapter-copy h1,.chapter-copy h2,.chapter-copy>p,.chapter-points,.chapter-actions,.scroll-hint b{transition:none;animation:none;filter:none}.chapter-copy,.chapter-copy .kicker,.chapter-copy h1,.chapter-copy h2,.chapter-copy>p,.chapter-points,.chapter-actions{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinematic-stage img,.chapter-copy,.chapter-copy .kicker,.chapter-copy h1,.chapter-copy h2,.chapter-copy>p,.chapter-points,.chapter-actions,.scroll-hint b{transition:none;animation:none;filter:none}.chapter-copy,.chapter-copy .kicker,.chapter-copy h1,.chapter-copy h2,.chapter-copy>p,.chapter-points,.chapter-actions{opacity:1;transform:none}}
 </style></head>
 <body>
-<div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+<div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div><div class="cinematic-stage" id="cinematicStage" aria-hidden="true"></div>
 <nav class="pill" id="mainNav" aria-label="Main navigation"><a class="pill-logo" href="index.html" aria-label="Camwood home"><img src="assets/img/85e53ebc85.png" alt="Camwood — Khusi Designer Doors and Windows"></a><div class="pill-links" id="navLinks"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="collections.html">Collections</a><a href="portfolio.html">Portfolio</a><a href="contact.html">Contact</a></div><a class="pill-cta" href="contact.html">Enquire</a><button class="mobile-menu" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></nav>
 <main id="showroom">
 <section class="chapter hero is-active"><img class="chapter-media" src="assets/file_00000000725882119d786b3a1c1b7350.png" alt="Camwood showroom entrance"><div class="chapter-copy"><p class="kicker">Welcome to Camwood · Khusi Designer Doors & Windows</p><h1>Step Into a World of <span>Considered Design</span></h1><p>Leave the outside behind and enter a showroom created to help you explore doors, windows, architectural surfaces and the details that bring a space together. Move forward through the collection, one discovery at a time.</p><div class="chapter-points"><span>Designer doors</span><span>Window systems</span><span>Materials & finishes</span></div><div class="chapter-actions"><a class="cta" href="collections.html">Explore Collections →</a><a class="cta secondary" href="contact.html">Plan Your Visit</a></div></div><div class="scroll-hint"><b>↓</b> Scroll gently to enter</div><div class="chapter-index">01 / 09</div></section>
@@ -94,11 +99,13 @@ a{color:inherit;text-decoration:none}
 <section class="end-panel"><h2>Your space deserves a thoughtful beginning.</h2><p>Have a design in mind? Connect with Camwood to explore the collection and discuss the right direction for your project.</p><div class="chapter-actions"><a class="cta" href="contact.html">Start a Conversation →</a><a class="cta secondary" href="portfolio.html">View Portfolio</a></div></section>
 </main>
 <script>
-(()=>{const chapters=[...document.querySelectorAll('.chapter')],bar=document.getElementById('progressBar');let active=null,ticking=false;
+(()=>{const chapters=[...document.querySelectorAll('.chapter')],bar=document.getElementById('progressBar'),stage=document.getElementById('cinematicStage');let active=null,ticking=false,stageImages=[];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const update=()=>{const vh=window.innerHeight||1,mid=vh*.5;let best=null,bestDist=Infinity;
-chapters.forEach(ch=>{const r=ch.getBoundingClientRect();const p=clamp((mid-r.top)/(r.height||1),0,1);ch.style.setProperty('--travel',p.toFixed(4));ch.style.setProperty('--wipe',clamp(1-p,0,1).toFixed(4));const d=Math.abs(r.top+r.height*.5-mid);if(d<bestDist){bestDist=d;best=ch;}});
-if(best!==active){active=best;chapters.forEach(ch=>ch.classList.toggle('is-active',ch===active));}
+chapters.forEach((ch,i)=>{const source=ch.querySelector('.chapter-media');if(!source)return;const img=document.createElement('img');img.src=source.currentSrc||source.src;img.alt='';img.decoding='async';img.loading=i<2?'eager':'lazy';if(i===0)img.classList.add('is-visible');stage.appendChild(img);stageImages.push(img);});
+const update=()=>{const vh=window.innerHeight||1,mid=vh*.5;let best=null,bestIndex=0,bestDist=Infinity,bestProgress=0;
+chapters.forEach((ch,i)=>{const r=ch.getBoundingClientRect(),p=clamp((mid-r.top)/(r.height||1),0,1);ch.style.setProperty('--travel',p.toFixed(4));const d=Math.abs(r.top+r.height*.5-mid);if(d<bestDist){bestDist=d;best=ch;bestIndex=i;bestProgress=p;}});
+if(best!==active){active=best;chapters.forEach(ch=>ch.classList.toggle('is-active',ch===active));stageImages.forEach((img,i)=>img.classList.toggle('is-visible',i===bestIndex));}
+const img=stageImages[bestIndex];if(img){const zoom=1.015+bestProgress*.105;const drift=(bestProgress-.5)*-2.2;img.style.transform='scale('+zoom.toFixed(3)+') translate3d(0,'+drift.toFixed(2)+'%,0)';}
 const max=document.documentElement.scrollHeight-vh;bar.style.width=(max>0?clamp(window.scrollY/max*100,0,100):0)+'%';ticking=false;};
 const request=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
 window.addEventListener('scroll',request,{passive:true});window.addEventListener('resize',request);window.addEventListener('orientationchange',request);update();
