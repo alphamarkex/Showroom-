@@ -16,6 +16,9 @@ a{color:inherit;text-decoration:none}
 .pill-logo{display:block;flex:none}.pill-logo img{height:24px;width:auto;max-width:130px;object-fit:contain;display:block;margin-right:8px}
 .pill-links{display:flex;align-items:center}.pill-links a{padding:8px 15px;border-radius:999px;font-size:13px;font-weight:600;color:#e4e6ff;white-space:nowrap;transition:background .25s,color .25s}.pill-links a:hover,.pill-links a[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}
 .pill-cta{padding:9px 18px;border-radius:999px;background:var(--cyan);color:#00243b;font-size:13px;font-weight:800;white-space:nowrap}
+.mobile-menu{display:none;border:1px solid #ffffff35;background:#ffffff12;color:#fff;width:38px;height:38px;border-radius:50%;padding:10px;cursor:pointer}
+.mobile-menu span{display:block;height:2px;width:16px;background:#fff;margin:3px auto;border-radius:3px;transition:transform .25s,opacity .25s}
+.pill.menu-open .mobile-menu span:first-child{transform:translateY(5px) rotate(45deg)}.pill.menu-open .mobile-menu span:nth-child(2){opacity:0}.pill.menu-open .mobile-menu span:last-child{transform:translateY(-5px) rotate(-45deg)}
 .progress-track{position:fixed;z-index:95;left:0;top:0;width:100%;height:3px;background:#ffffff20}.progress-track span{display:block;height:100%;width:0;background:var(--cyan);box-shadow:0 0 12px #00d5e4;transform-origin:left}
 .chapter{position:relative;min-height:112svh;min-height:112vh;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#101322;--travel:0;--wipe:1}
 .chapter-media{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;object-position:center 52%;z-index:-2;will-change:transform,filter;transform:scale(calc(1.02 + var(--travel)*.38)) translate3d(0,calc(5% - var(--travel)*10%),0);filter:saturate(calc(.88 + var(--travel)*.2)) contrast(1.06) brightness(calc(.78 + var(--travel)*.22));transition:filter .18s linear}
@@ -48,19 +51,36 @@ a{color:inherit;text-decoration:none}
 .chapter.hero{min-height:100svh;min-height:100vh}.hero .chapter-copy{opacity:1;transform:none}.hero .chapter-copy .kicker,.hero .chapter-copy h1,.hero .chapter-copy>p:not(.kicker),.hero .chapter-points,.hero .chapter-actions{opacity:1;transform:none}.hero .chapter-media{transform:scale(1.06)}.hero:before{background:linear-gradient(90deg,rgba(3,7,22,.88),rgba(3,7,22,.55) 42%,rgba(3,7,22,.08) 80%),linear-gradient(0deg,rgba(3,7,22,.52),transparent 48%,rgba(3,7,22,.22))}
 .end-panel{background:linear-gradient(135deg,#171a55,#080b1b);padding:90px 24px;text-align:center}.end-panel h2{font:800 clamp(34px,5vw,62px)/1.05 Manrope;margin:0 auto 18px;max-width:800px}.end-panel p{max-width:650px;margin:0 auto;color:#d7d9eb;line-height:1.8}.end-panel .chapter-actions{justify-content:center}
 @media(max-width:760px){
- .pill{top:calc(9px + env(safe-area-inset-top,0px));padding:5px 5px 5px 10px;gap:1px}.pill-logo img{height:19px;max-width:94px;margin-right:2px}.pill-links a{padding:7px 8px;font-size:11px}.pill-cta{padding:8px 11px;font-size:11px}
- .chapter{min-height:112svh;min-height:112vh;align-items:flex-end}.chapter-media{object-position:58% center}.chapter:before{background:linear-gradient(0deg,rgba(3,7,22,.91),rgba(3,7,22,.67) 46%,rgba(3,7,22,.16) 100%)}
- .chapter-copy{width:calc(100% - 40px);margin:0 20px;padding:0 0 105px;opacity:.15}
- .chapter h1,.chapter h2{font-size:clamp(39px,10vw,58px);max-width:100%;margin-bottom:15px}.chapter-copy>p:not(.kicker){font-size:14px;line-height:1.68;max-width:100%}
- .kicker{font-size:9px;margin-bottom:14px}.chapter-points{gap:7px;margin-top:17px}.chapter-points span{font-size:10px;padding:7px 10px}
- .chapter-actions{margin-top:19px}.cta{padding:12px 17px;font-size:12px}.chapter-index{bottom:25px;right:18px}.scroll-hint{bottom:22px;font-size:9px}
+ html{scroll-snap-type:y proximity;scroll-padding-top:64px}
+ .pill{top:calc(8px + env(safe-area-inset-top,0px));width:calc(100% - 18px);justify-content:space-between;padding:5px 6px 5px 10px;gap:7px}
+ .pill-logo img{height:21px;max-width:100px;margin-right:0}
+ .pill-links{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;padding:9px;border-radius:18px;background:rgba(17,20,66,.96);border:1px solid #ffffff25;box-shadow:0 14px 36px #0008;backdrop-filter:blur(20px);flex-direction:column;align-items:stretch;gap:3px}
+ .pill.menu-open .pill-links{display:flex}
+ .pill-links a{padding:12px 14px;font-size:13px}
+ .pill-cta{margin-left:auto;padding:9px 13px;font-size:11px}
+ .mobile-menu{display:block;flex:none}
+ .chapter{min-height:100svh;min-height:100vh;align-items:flex-end;scroll-snap-align:start;scroll-snap-stop:normal}
+ .chapter-media{object-position:center center;inset:-5%;width:110%;height:110%}
+ .chapter:before{background:linear-gradient(0deg,rgba(3,7,22,.94),rgba(3,7,22,.72) 43%,rgba(3,7,22,.12) 100%)}
+ .chapter-copy{width:calc(100% - 36px);margin:0 18px;padding:0 0 90px;opacity:.15}
+ .chapter h1,.chapter h2{font-size:clamp(34px,8.7vw,48px);line-height:1.02;max-width:100%;margin-bottom:12px}
+ .chapter-copy>p:not(.kicker){font-size:13px;line-height:1.55;max-width:100%}
+ .kicker{font-size:8px;letter-spacing:.24em;margin-bottom:11px}
+ .chapter-points{gap:6px;margin-top:13px}.chapter-points span{font-size:9px;padding:6px 9px}
+ .chapter-actions{margin-top:15px;gap:8px}.cta{padding:11px 14px;font-size:11px}
+ .chapter-index{bottom:18px;right:14px;font-size:9px}.scroll-hint{bottom:18px;font-size:8px}
+ .end-panel{padding:68px 22px}
+
 }
-@media(max-width:370px){.pill-logo{display:none}.pill{padding-left:4px}.pill-links a{padding:7px 8px;font-size:10.5px}.pill-cta{padding:8px 9px}}
+@media(max-width:370px){.pill-logo img{height:18px;max-width:82px}.pill-cta{padding:8px 10px;font-size:10px}.chapter h1,.chapter h2{font-size:clamp(32px,8.5vw,40px)}.chapter-copy>p:not(.kicker){font-size:12px}}
+@media(max-height:740px) and (max-width:760px){.chapter{min-height:112svh;min-height:112vh}.chapter-copy{padding-bottom:88px}.chapter h1,.chapter h2{font-size:clamp(31px,7.5vw,42px)}.chapter-copy>p:not(.kicker){font-size:12px;line-height:1.45}.chapter-points{margin-top:10px}.chapter-actions{margin-top:11px}}
+@media(orientation:landscape) and (max-width:900px){.chapter{min-height:130svh;min-height:130vh}.chapter-copy{max-width:58%;padding-bottom:88px}.chapter h1,.chapter h2{font-size:clamp(30px,5vw,46px)}.chapter-copy>p:not(.kicker){font-size:12px;line-height:1.45}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chapter-media,.chapter-copy,.chapter-copy .kicker,.chapter-copy h1,.chapter-copy h2,.chapter-copy>p,.chapter-points,.chapter-actions,.scroll-hint b{transition:none;animation:none;filter:none}.chapter-copy,.chapter-copy .kicker,.chapter-copy h1,.chapter-copy h2,.chapter-copy>p,.chapter-points,.chapter-actions{opacity:1;transform:none}}
 </style></head>
 <body>
 <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
-<nav class="pill" aria-label="Main navigation"><a class="pill-logo" href="index.html" aria-label="Camwood home"><img src="assets/img/85e53ebc85.png" alt="Camwood — Khusi Designer Doors and Windows"></a><div class="pill-links"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="collections.html">Collections</a><a href="portfolio.html">Portfolio</a><a href="contact.html">Contact</a></div><a class="pill-cta" href="contact.html">Enquire</a></nav>
+<nav class="pill" id="mainNav" aria-label="Main navigation"><a class="pill-logo" href="index.html" aria-label="Camwood home"><img src="assets/img/85e53ebc85.png" alt="Camwood — Khusi Designer Doors and Windows"></a><div class="pill-links" id="navLinks"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="collections.html">Collections</a><a href="portfolio.html">Portfolio</a><a href="contact.html">Contact</a></div><a class="pill-cta" href="contact.html">Enquire</a><button class="mobile-menu" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></nav>
 <main id="showroom">
 <section class="chapter hero is-active"><img class="chapter-media" src="assets/file_00000000725882119d786b3a1c1b7350.png" alt="Camwood showroom entrance"><div class="chapter-copy"><p class="kicker">Welcome to Camwood · Khusi Designer Doors & Windows</p><h1>Step Into a World of <span>Considered Design</span></h1><p>Leave the outside behind and enter a showroom created to help you explore doors, windows, architectural surfaces and the details that bring a space together. Move forward through the collection, one discovery at a time.</p><div class="chapter-points"><span>Designer doors</span><span>Window systems</span><span>Materials & finishes</span></div><div class="chapter-actions"><a class="cta" href="collections.html">Explore Collections →</a><a class="cta secondary" href="contact.html">Plan Your Visit</a></div></div><div class="scroll-hint"><b>↓</b> Scroll gently to enter</div><div class="chapter-index">01 / 09</div></section>
 <section class="chapter"><img class="chapter-media" src="assets/img/IMG-20261208-WA0004.jpg" alt="Camwood showroom interior"><div class="chapter-copy"><p class="kicker">01 · The First Step Inside</p><h2>Discover the <span>Interior Experience</span></h2><p>As you move beyond the entrance, the showroom opens into a warm, carefully composed environment. Look around at the lighting, finishes and display spaces before moving deeper into the product galleries.</p><div class="chapter-points"><span>Warm wood tones</span><span>Architectural lighting</span><span>Curated displays</span></div></div><div class="chapter-index">02 / 09</div></section>
@@ -82,6 +102,8 @@ if(best!==active){active=best;chapters.forEach(ch=>ch.classList.toggle('is-activ
 const max=document.documentElement.scrollHeight-vh;bar.style.width=(max>0?clamp(window.scrollY/max*100,0,100):0)+'%';ticking=false;};
 const request=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
 window.addEventListener('scroll',request,{passive:true});window.addEventListener('resize',request);window.addEventListener('orientationchange',request);update();
+const nav=document.getElementById('mainNav'),toggle=document.getElementById('menuToggle'),links=document.getElementById('navLinks');
+if(nav&&toggle&&links){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu');}));document.addEventListener('click',e=>{if(!nav.contains(e.target)){nav.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu');}});}
 })();
 </script>
 </body></html>
