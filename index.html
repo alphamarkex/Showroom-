@@ -84,22 +84,14 @@ main#showroom{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinematic-stage img,.chapter-copy,.chapter-copy .kicker,.chapter-copy h1,.chapter-copy h2,.chapter-copy>p,.chapter-points,.chapter-actions,.scroll-hint b{transition:none;animation:none;filter:none}.chapter-copy,.chapter-copy .kicker,.chapter-copy h1,.chapter-copy h2,.chapter-copy>p,.chapter-points,.chapter-actions{opacity:1;transform:none}}
 
 
-/* Photographic showroom tour — real supplied imagery, no synthetic 3D geometry */
-#showroom3d{position:fixed;inset:0;z-index:0;overflow:hidden;background:#171513;pointer-events:none}
-#showroom3d canvas{display:none!important}
-#showroom3d .tour-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;opacity:0;transition:opacity .55s ease;filter:none;transform:none!important;will-change:opacity}
-#showroom3d .tour-photo.active{opacity:1}
-#showroom3d:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.66),rgba(8,8,8,.26) 48%,rgba(8,8,8,.05)),linear-gradient(0deg,rgba(8,8,8,.38),transparent 45%);pointer-events:none}
-.chapter{background:transparent}
-.chapter:before{background:linear-gradient(90deg,rgba(3,7,22,.70),rgba(3,7,22,.34) 42%,rgba(3,7,22,.02) 84%),linear-gradient(0deg,rgba(3,7,22,.28),transparent 48%,rgba(3,7,22,.12))}
-.chapter.hero:before{background:linear-gradient(90deg,rgba(3,7,22,.74),rgba(3,7,22,.32) 44%,rgba(3,7,22,.02) 84%),linear-gradient(0deg,rgba(3,7,22,.28),transparent 48%,rgba(3,7,22,.12))}
-.chapter-copy{ text-shadow:0 2px 20px rgba(0,0,0,.35)}
-@media(max-width:760px){
- #showroom3d:after{background:linear-gradient(0deg,rgba(3,7,22,.82),rgba(3,7,22,.34) 52%,rgba(3,7,22,.08))}
- .chapter:before,.chapter.hero:before{background:linear-gradient(0deg,rgba(3,7,22,.86),rgba(3,7,22,.40) 52%,rgba(3,7,22,.04))}
-}
-@media(prefers-reduced-motion:reduce){#showroom3d .tour-photo{transition:none}}
 
+#showroom3d{position:fixed;inset:0;z-index:0;overflow:hidden;background:#171513;pointer-events:none}
+#showroom3d canvas{display:block;width:100%;height:100%;outline:none}
+.chapter{background:transparent}
+.chapter:before{background:linear-gradient(90deg,rgba(3,7,22,.58),rgba(3,7,22,.22) 42%,rgba(3,7,22,0) 84%),linear-gradient(0deg,rgba(3,7,22,.30),transparent 48%,rgba(3,7,22,.10))}
+.chapter.hero:before{background:linear-gradient(90deg,rgba(3,7,22,.62),rgba(3,7,22,.22) 44%,rgba(3,7,22,0) 84%),linear-gradient(0deg,rgba(3,7,22,.30),transparent 48%,rgba(3,7,22,.10))}
+.chapter-copy{text-shadow:0 2px 20px rgba(0,0,0,.5)}
+@media(max-width:760px){#showroom3d:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,7,22,.42),transparent 70%)}.chapter:before,.chapter.hero:before{background:linear-gradient(0deg,rgba(3,7,22,.72),rgba(3,7,22,.24) 52%,rgba(3,7,22,.02))}}
 </style></head>
 <body>
 <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div><div id="showroom3d" aria-hidden="true"></div>
