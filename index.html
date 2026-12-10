@@ -1,93 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14165a">
-<title>Camwood | Real Showroom Walkthrough</title>
-<meta name="description" content="Explore the Camwood showroom through a cinematic, photo-real walkthrough.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cam Wood — Designer Doors &amp; Windows</title>
+<meta name="claude:search" content="Cam Wood Designer Doors by Khusi Designer Doors and Windows: premium membrane, texture, double, digital and glass doors and wooden windows. Home page with a scroll fly-through into the real showroom, collection previews, a 3D tour teaser and enquiry links. Cinematic dark and ivory luxury hotel style.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--cyan:#00d5e4;--gold:#e4c28f;--navy:#14165a}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y mandatory;background:#090b12}body{margin:0;background:#090b12;color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}
-#tour-visual{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;height:100svh;background:#171411;overflow:hidden;transform:translate3d(0,0,0)}
-.tour-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;opacity:1;transform:translate3d(100%,0,0);filter:brightness(.86) saturate(.96);transition:none;will-change:transform}
-#tour-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(4,7,18,.94) 0%,rgba(4,7,18,.72) 34%,rgba(4,7,18,.24) 66%,rgba(4,7,18,.02) 100%),linear-gradient(0deg,rgba(4,7,18,.48),transparent 55%,rgba(4,7,18,.12))}
-.progress{position:fixed;z-index:20;top:0;left:0;width:100%;height:3px;background:#ffffff2b}.progress span{display:block;width:0;height:100%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-.nav{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 8px 7px 14px;border:1px solid #ffffff35;border-radius:50px;background:#14165add;backdrop-filter:blur(18px);max-width:calc(100% - 20px);box-shadow:0 10px 30px #0005}
-.logo img{display:block;height:25px;width:auto;max-width:130px;object-fit:contain;margin-right:7px}.links{display:flex;align-items:center}.links a{font-size:12px;font-weight:600;padding:9px 13px;white-space:nowrap;color:#f0f1ff}.links a:hover{background:#ffffff20;border-radius:30px}.enquire{background:var(--cyan);color:#052638;padding:10px 17px;border-radius:30px;font-size:12px;font-weight:800;white-space:nowrap}
-main{position:relative;z-index:2}.chapter{scroll-snap-align:start;scroll-snap-stop:always;min-height:100svh;min-height:100vh;display:flex;align-items:center;position:relative;padding:130px clamp(22px,8vw,125px) 90px;isolation:isolate}.copy{max-width:700px;text-shadow:0 2px 22px #0008}.kicker{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;margin:0 0 18px}.chapter h1,.chapter h2{font:800 clamp(40px,6vw,78px)/.98 Manrope,Inter,sans-serif;letter-spacing:-.055em;margin:0 0 20px;text-wrap:balance}.chapter h1 span,.chapter h2 span{color:var(--gold)}.copy>p:not(.kicker){font-size:clamp(14px,1.3vw,18px);line-height:1.75;color:#f3f1ed;max-width:570px;margin:0}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.tags span{font-size:10px;border:1px solid #ffffff75;background:#10182b88;border-radius:30px;padding:8px 12px;backdrop-filter:blur(8px)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-flex;padding:13px 20px;border-radius:40px;background:var(--cyan);color:#052638;font-size:12px;font-weight:800}.btn.alt{background:#ffffff20;border:1px solid #ffffff75;color:#fff}.counter{position:absolute;right:clamp(20px,5vw,70px);bottom:28px;font-size:10px;letter-spacing:.2em;color:#ffffffc9}.scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:#fff}.scroll b{font-size:20px;margin-right:8px}
-.end{position:relative;z-index:2;text-align:center;padding:90px 22px;background:linear-gradient(135deg,#171a55ee,#080b1bee)}.end h2{font:800 clamp(34px,5vw,60px)/1.05 Manrope;margin:0 auto 16px;max-width:800px}.end p{max-width:650px;line-height:1.8;color:#e1e2ef;margin:0 auto}.end .actions{justify-content:center}
-
-/* HERO TYPOGRAPHY FIX: keep copy in a dedicated left column, away from the showroom sign */
-.chapter:first-child{padding-left:clamp(28px,8vw,118px);padding-right:clamp(24px,5vw,72px)}
-.chapter:first-child .copy{width:min(560px,48vw);max-width:560px}
-.chapter:first-child h1{font-size:clamp(42px,4.45vw,62px);line-height:1.04;letter-spacing:-.045em;max-width:560px;margin-bottom:22px}
-.chapter:first-child .copy>p:not(.kicker){max-width:485px;font-size:16px;line-height:1.65}
-#tour-visual .tour-shot:first-child{object-position:68% center}
-.chapter:first-child .tags{margin-top:18px}
-.chapter:first-child .actions{margin-top:22px}
-
-@media(max-width:760px){html{scroll-snap-type:y mandatory}.chapter{scroll-snap-align:start;scroll-snap-stop:always}.nav{width:calc(100% - 18px);justify-content:space-between;padding:6px 7px 6px 10px}.logo img{height:21px;max-width:100px;margin:0}.links{display:none}.enquire{margin-left:auto;padding:9px 13px;font-size:11px}.chapter{align-items:flex-end;padding:0 18px 85px;min-height:100svh}.chapter h1,.chapter h2{font-size:clamp(34px,8.8vw,49px);margin-bottom:13px}.copy>p:not(.kicker){font-size:13px;line-height:1.55}.kicker{font-size:8px;margin-bottom:11px}.tags{gap:6px;margin-top:13px}.tags span{font-size:9px;padding:6px 9px}.actions{margin-top:16px}.btn{padding:11px 14px;font-size:11px}.counter{bottom:15px;right:13px;font-size:9px}.scroll{bottom:15px;font-size:8px}.tour-shot{object-position:58% center}#tour-shade{background:linear-gradient(0deg,rgba(4,7,18,.94) 0%,rgba(4,7,18,.72) 45%,rgba(4,7,18,.12) 100%)}}
-
-@media(max-width:760px){
- .chapter:first-child{padding:0 20px 88px}
- .chapter:first-child .copy{width:100%;max-width:560px}
- .chapter:first-child h1{font-size:clamp(35px,8.4vw,48px);line-height:1.04;max-width:480px;margin-bottom:13px}
- .chapter:first-child .copy>p:not(.kicker){font-size:13px;line-height:1.55;max-width:440px}
- #tour-visual .tour-shot:first-child{object-position:61% center}
- #tour-shade{background:linear-gradient(0deg,rgba(4,7,18,.94) 0%,rgba(4,7,18,.78) 42%,rgba(4,7,18,.12) 100%)}
-}
-
-
-/* Match the reference: the page itself scrolls vertically through full-screen scenes. */
-html{scroll-snap-type:none;scroll-behavior:smooth}
-#tour-visual,#tour-shade{display:none}
-.chapter{min-height:100svh;min-height:100vh;overflow:hidden;background:#111;scroll-snap-align:none;scroll-snap-stop:normal}
-.chapter::before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;background-repeat:no-repeat;transform:scale(1.015)}
-.chapter::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(3,6,17,.9) 0%,rgba(3,6,17,.62) 40%,rgba(3,6,17,.14) 100%),linear-gradient(0deg,rgba(3,6,17,.45),transparent 55%)}
-.chapter:nth-child(1)::before{background-image:url("assets/file_00000000725882119d786b3a1c1b7350.png");background-position:68% center}
-.chapter:nth-child(2)::before{background-image:url("assets/img/IMG-20261208-WA0004.jpg")}
-.chapter:nth-child(3)::before{background-image:url("assets/img/IMG-20261208-WA0002.jpg")}
-.chapter:nth-child(4)::before{background-image:url("assets/img/IMG-20261208-WA0009.jpg")}
-.chapter:nth-child(5)::before{background-image:url("assets/img/IMG-20261208-WA0006.jpg")}
-.chapter:nth-child(6)::before{background-image:url("assets/img/IMG-20261208-WA0003.jpg")}
-.chapter:nth-child(7)::before{background-image:url("assets/img/IMG-20261208-WA0005.jpg")}
-.chapter:nth-child(8)::before{background-image:url("assets/img/IMG-20261208-WA0007.jpg")}
-.chapter:nth-child(9)::before{background-image:url("assets/img/IMG-20261208-WA0008.jpg")}
-@media(max-width:760px){.chapter{min-height:100svh}.chapter::after{background:linear-gradient(0deg,rgba(3,6,17,.93),rgba(3,6,17,.48) 55%,rgba(3,6,17,.08))}.chapter:nth-child(1)::before{background-position:61% center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tour-shot{transition:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Pinyon+Script&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<div class="progress"><span id="progressBar"></span></div>
-<div id="tour-visual" aria-hidden="true">
-<img class="tour-shot" style="--panel:0" src="assets/file_00000000725882119d786b3a1c1b7350.png" alt="">
-<img class="tour-shot" style="--panel:1" src="assets/img/IMG-20261208-WA0004.jpg" alt="">
-<img class="tour-shot" style="--panel:2" src="assets/img/IMG-20261208-WA0002.jpg" alt="">
-<img class="tour-shot" style="--panel:3" src="assets/img/IMG-20261208-WA0009.jpg" alt="">
-<img class="tour-shot" style="--panel:4" src="assets/img/IMG-20261208-WA0006.jpg" alt="">
-<img class="tour-shot" style="--panel:5" src="assets/img/IMG-20261208-WA0003.jpg" alt="">
-<img class="tour-shot" style="--panel:6" src="assets/img/IMG-20261208-WA0005.jpg" alt="">
-<img class="tour-shot" style="--panel:7" src="assets/img/IMG-20261208-WA0007.jpg" alt="">
-<img class="tour-shot" style="--panel:8" src="assets/img/IMG-20261208-WA0008.jpg" alt="">
-</div>
-<div id="tour-shade" aria-hidden="true"></div>
-<nav class="nav" aria-label="Main navigation"><a class="logo" href="index.html"><img src="assets/img/85e53ebc85.png" alt="Camwood"></a><div class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="collections.html">Collections</a><a href="portfolio.html">Portfolio</a><a href="contact.html">Contact</a></div><a class="enquire" href="contact.html">Enquire</a></nav>
-<main>
-<section class="chapter"><div class="copy"><p class="kicker">Camwood · Khusi Designer Doors & Windows</p><h1>Step Into a World of <span>Considered Design</span></h1><p>Leave the outside behind. Enter the Camwood showroom and explore doors, windows, architectural surfaces and finishing details through a visual journey built around the real showroom photography.</p><div class="tags"><span>Designer doors</span><span>Window systems</span><span>Materials & finishes</span></div><div class="actions"><a class="btn" href="collections.html">Explore Collections →</a><a class="btn alt" href="contact.html">Plan Your Visit</a></div></div><div class="scroll"><b>↓</b> Scroll to walk through</div><div class="counter">01 / 09</div></section>
-<section class="chapter"><div class="copy"><p class="kicker">01 · The First Step Inside</p><h2>Discover the <span>Interior Experience</span></h2><p>Move beyond the entrance into the showroom. Take in the real interior, the warmth of the materials and the way the display spaces guide you further inside.</p><div class="tags"><span>Warm wood tones</span><span>Architectural lighting</span><span>Curated displays</span></div></div><div class="counter">02 / 09</div></section>
-<section class="chapter"><div class="copy"><p class="kicker">02 · Move Further In</p><h2>A Journey Through <span>Materials & Space</span></h2><p>Continue deeper into the showroom and discover the way textures, finishes and display areas work together. Pause, look around and gather ideas for your own interiors.</p><div class="tags"><span>Layered textures</span><span>Display concepts</span><span>Design inspiration</span></div></div><div class="counter">03 / 09</div></section>
-<section class="chapter"><div class="copy"><p class="kicker">03 · The Door Gallery</p><h2>Make Every Entrance <span>Distinctive</span></h2><p>Come closer to the designer door collection. Explore panel patterns, wood tones and contemporary finishes, and imagine how the right door can complement your architecture.</p><div class="tags"><span>Statement designs</span><span>Wood-inspired finishes</span><span>Contemporary patterns</span></div><div class="actions"><a class="btn" href="collections.html">Explore Door Collections →</a></div></div><div class="counter">04 / 09</div></section>
-<section class="chapter"><div class="copy"><p class="kicker">04 · The Window Gallery</p><h2>Frame the View. <span>Shape the Light.</span></h2><p>Explore the window displays and see how framing, proportions and glass connect indoor spaces with the world outside.</p><div class="tags"><span>Large glazed openings</span><span>Modern frames</span><span>Light-filled spaces</span></div></div><div class="counter">05 / 09</div></section>
-<section class="chapter"><div class="copy"><p class="kicker">05 · Materials & Finishes</p><h2>Find the Finish That <span>Feels Right</span></h2><p>Compare colour, grain, texture and light. Explore the finish combinations that can bring a more considered character to your space.</p><div class="tags"><span>Natural-looking grains</span><span>Texture combinations</span><span>Coordinated palettes</span></div></div><div class="counter">06 / 09</div></section>
-<section class="chapter"><div class="copy"><p class="kicker">06 · More to Discover</p><h2>Explore Beyond <span>Doors & Windows</span></h2><p>Discover complementary architectural elements and see how individual product choices can form a coherent design language.</p><div class="tags"><span>Interior applications</span><span>Complementary products</span><span>Coordinated design</span></div><div class="actions"><a class="btn" href="collections.html">Browse Collections →</a></div></div><div class="counter">07 / 09</div></section>
-<section class="chapter"><div class="copy"><p class="kicker">07 · Product Details</p><h2>Details That Bring <span>Design Together</span></h2><p>Take a closer look at product displays. Notice how surfaces, frames, proportions and finishing choices contribute to the overall impression.</p><div class="tags"><span>Design details</span><span>Finish coordination</span><span>Product inspiration</span></div></div><div class="counter">08 / 09</div></section>
-<section class="chapter"><div class="copy"><p class="kicker">08 · Hardware & Finishing Details</p><h2>Complete the Look with <span>the Right Details</span></h2><p>Finish the walkthrough at the hardware display. Explore handles, locksets and finishing components that complete the door design.</p><div class="tags"><span>Door handles</span><span>Lockset styles</span><span>Finishing hardware</span></div><div class="actions"><a class="btn" href="collections.html">View Collections →</a><a class="btn alt" href="contact.html">Enquire with Camwood</a></div></div><div class="counter">09 / 09</div></section>
-</main>
-<section class="end"><h2>Your space deserves a thoughtful beginning.</h2><p>Connect with Camwood to explore the collection and discuss the right direction for your project.</p><div class="actions"><a class="btn" href="contact.html">Start a Conversation →</a><a class="btn alt" href="portfolio.html">View Portfolio</a></div></section>
-<script>
-(()=>{const bar=document.getElementById('progressBar');let queued=false;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function update(){const maxScroll=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.width=(maxScroll>0?clamp(scrollY/maxScroll,0,1)*100:0)+'%';queued=false}function onScroll(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});update()})();
-</script>
+<header class="nav" id="nav"><a class="brand" href="index.html" aria-label="Cam Wood home"><img src="img/brand/wordmark.png" alt="cam wood" width="128" height="30"></a>
+<nav class="links" id="links" aria-label="Main"><a href="index.html" class=on aria-current=page>HOME</a><a href="collection.html">COLLECTION</a><a href="catalogue.html">CATALOGUE</a><a href="tour.html">3D TOUR</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav>
+<button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path d="M3 9h18M3 15h18"/></svg></button></header>
+<div id="pre" role="status" aria-label="Loading"><div><img src="img/brand/logo-light.png" alt="Cam Wood Designer Doors" style="width:min(260px,64vw);height:auto;display:block;margin:0 auto"><p>Your entrance awaits</p><div class="bar"><i id="barI"></i></div></div></div>
+<section class="fly" id="top" aria-label="Enter the Cam Wood showroom">
+ <div class="stage">
+  <div class="ly" id="lyExt"><img class="fill" src="img/showroom.jpg" alt=""><img class="main" src="img/showroom.jpg" alt="The Cam Wood showroom frontage with its glowing sign and open glass doors" fetchpriority="high"></div>
+  <div class="ly" id="lyDoor"><img class="fill" src="img/inside.jpg" alt=""><img class="main" src="img/inside.jpg" alt="Inside the Cam Wood showroom" decoding="async"></div>
+  <div class="vig"></div>
+  <div class="tx" id="t1" style="align-items:end;padding-bottom:120px"><div><h2>Designer Doors &amp; <span class="scr">Windows</span></h2><span class="lab">Premium Luxury Doors · Khusi Designer Doors &amp; Windows</span></div></div>
+  <div class="tx" id="t2"><h2>Where Every Entrance Tells a <span class="scr">Story</span></h2></div>
+  <div class="tx" id="t3" style="align-items:start;padding-top:17vh"><h2>Step <span class="scr">inside</span></h2></div>
+  <div class="tx" id="t4" style="align-items:start;padding-top:17vh"><h2>The Cam Wood <span class="scr">Showroom</span></h2></div>
+  <div id="cream"></div>
+  <div class="cue" id="cue">SCROLL TO ENTER</div>
+ </div>
+</section>
+<section class="past"><div class="wm"><img src="img/showroom.jpg" alt="" loading="lazy"></div>
+ <div class="in2"><img class="rv" src="img/brand/logo.png" alt="Cam Wood Designer Doors" loading="lazy" style="width:min(300px,70vw);height:auto;display:block;margin:0 auto 34px"><h2 class="rv">Premium doors for a <span class="scr">grand entrance</span></h2>
+ <svg class="orn rv" viewBox="0 0 120 20" fill="none" stroke="#0b8f9e"><path d="M0 10h45M75 10h45"/><path d="M60 2l8 8-8 8-8-8z"/></svg>
+ <p class="rv">Cam Wood Designer Doors, a unit of UG Group of Companies, makes and supplies an extensive range of Membrane, Texture, Double, Digital and Glass doors, along with solid wood and jali-glass windows. Every product is built from 100% seasoned, chemically treated wood at our modern facility, for a finish that is smooth, durable, termite resistant and eco-friendly, and every design can be made in the size, shape and finish you need.</p></div>
+</section>
+<section class="homecat"><div class="ctitle rv"><h2>Our <span class="scr">Collection</span></h2><p>Six families of doors and windows, over 180 designs.</p></div><div class="fams" id="fams"></div>
+<div class="center rv"><a class="btnx ghost" href="collection.html">Explore the collection</a></div></section>
+<section class="tourS" id="tourTeaser">
+ <img src="img/inside.jpg" alt="" loading="lazy">
+ <div class="in3 rv"><h2>Walk the <span class="scr">Showroom</span> in 3D</h2>
+ <p>Step inside a virtual Cam Wood showroom. Look around, walk up to any door and see it life-size, with its code ready to enquire.</p>
+ <a class="play" href="tour.html" style="text-decoration:none"><i>▶</i>START 3D TOUR</a>
+ <small>Works on phone and desktop · drag to look · tap a door to walk to it</small></div>
+</section>
+<section class="why" id="craft"><div class="wg">
+ <div class="wf rv"><img src="img/why_door.jpg" alt="A Cam Wood membrane door with a carved medallion" loading="lazy"></div>
+ <div class="rv"><h2>Why <span class="scr">Cam Wood</span></h2>
+ <ul>
+  <li><svg viewBox="0 0 36 36" fill="none" stroke="#0b8f9e" stroke-width="1.5"><circle cx="18" cy="18" r="14"/><circle cx="18" cy="18" r="9"/><circle cx="18" cy="18" r="4"/></svg><div><b>100% seasoned wood</b><span>Every door is made from fully seasoned, chemically treated timber.</span></div></li>
+  <li><svg viewBox="0 0 36 36" fill="none" stroke="#0b8f9e" stroke-width="1.5"><path d="M18 4l12 5v9c0 8-6 12-12 14C12 30 6 26 6 18V9z"/><path d="M13 18l4 4 7-8"/></svg><div><b>Termite resistant &amp; durable</b><span>Treated to resist termites and built to last for years of daily use.</span></div></li>
+  <li><svg viewBox="0 0 36 36" fill="none" stroke="#0b8f9e" stroke-width="1.5"><path d="M8 28C8 14 18 8 30 8c0 12-6 22-20 22"/><path d="M8 28l10-10"/></svg><div><b>Eco-friendly range</b><span>State-of-the-art manufacturing for an environment-friendly product line.</span></div></li>
+  <li><svg viewBox="0 0 36 36" fill="none" stroke="#0b8f9e" stroke-width="1.5"><rect x="8" y="5" width="20" height="26"/><path d="M8 11h-3M8 18h-3M8 25h-3"/></svg><div><b>Any size, design or finish</b><span>Each design can be made to your opening's size, shape and finish.</span></div></li>
+  <li><svg viewBox="0 0 36 36" fill="none" stroke="#0b8f9e" stroke-width="1.5"><path d="M6 26C14 26 14 10 22 10h8"/><path d="M6 20h6M24 26h6"/></svg><div><b>Flawless finishing</b><span>Smooth edges and elegant finishes our clients appreciate.</span></div></li>
+ </ul><a class="btnx ghost" href="about.html" style="margin-top:26px;color:#0b8f9e;border-color:#0b8f9e">More about Cam Wood</a></div>
+</div></section>
+<section class="cta"><img src="img/inside.jpg" alt="" loading="lazy"><div class="in5 rv"><h2>Plan Your <span class="scr">Entrance</span></h2><p>Tell us about your home and our team will reply with designs and a quote, and can visit to measure.</p>
+<div class="row"><a class="btnx" href="contact.html">Send an enquiry</a><a class="btnx ghost" href="catalogue.html">Browse designs</a></div></div></section>
+<footer class="ft"><div class="g">
+ <div><img src="img/brand/logo-light.png" alt="Cam Wood Designer Doors, a unit of UG Group of Companies" loading="lazy" style="width:min(260px,70vw);height:auto;display:block;margin-bottom:18px"><p style="max-width:34ch">Premium membrane, texture, double, digital and glass doors, plus solid wood and jali-glass windows, made to your size and finish.</p></div>
+ <div><h4>Explore</h4><ul><li><a href="index.html">Home</a></li><li><a href="collection.html">Collection</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="tour.html">3D Tour</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+ <div><h4>Showroom</h4><ul><li id="fAddr">12 Main Road, City Centre</li><li><a data-tel href="contact.html" id="fPhone">+91 98765 43210</a></li><li><a data-wa hidden href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.camwooddoors.yolasite.com">camwooddoors.yolasite.com</a></li></ul></div>
+</div><div class="copy"><span>© 2026 Cam Wood · Khusi Designer Doors &amp; Windows</span><span>A unit of UG Group of Companies</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

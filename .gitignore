@@ -1,0 +1,3 @@
+# Created on the server at runtime — never commit enquiries, the database or uploads
+data/
+uploads/
