@@ -58,10 +58,12 @@ const goTo=el=>{if(!el)return;if(lenis)lenis.scrollTo(el,{offset:-70,duration:1.
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();goTo(el)});
 
 /* ---------- showroom details from the admin panel ---------- */
-fetch('api/settings.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!d||typeof d!=='object')return;
+/* Used when the PHP admin panel isn't available (e.g. on Vercel). */
+let WA='919580466287',hasServer=false;
+fetch('api/settings.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!d||typeof d!=='object')return;hasServer=true;
  const set=(id,v)=>{if(v&&$(id))$(id).textContent=v};set('sAddr',d.address);set('sHours',d.hours);set('sPhone',d.phone);set('fPhone',d.phone);set('fAddr',d.address);
  const tel=String(d.phone||'').replace(/[^\d+]/g,'');if(tel)document.querySelectorAll('[data-tel]').forEach(a=>a.href='tel:'+tel);
- const wa=String(d.whatsapp||'').replace(/\D/g,'');if(wa){document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+wa;a.hidden=false});if($('sWaBox'))$('sWaBox').hidden=false;if($('sWa'))$('sWa').href='https://wa.me/'+wa}
+ const wa=String(d.whatsapp||'').replace(/\D/g,'');if(wa){WA=wa;document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+wa;a.hidden=false});if($('sWaBox'))$('sWaBox').hidden=false;if($('sWa'))$('sWa').href='https://wa.me/'+wa}
  if($('sNote'))$('sNote').hidden=true}).catch(()=>{});
 
 /* ---------- home: family cards ---------- */
@@ -106,7 +108,7 @@ if($('prod')){const render=()=>{const code=decodeURIComponent(location.hash.slic
   $('prod').innerHTML=`<div class="pimg rv"><img src="${esc(x.img)}" alt="Design ${esc(x.c)}"></div>
   <div class="pinfo rv"><span class="lab">${esc(G[x.g])}</span><h1>${esc(x.c)}</h1>${x.n?`<p class="pname">${esc(x.n)}</p>`:''}<p>${esc(x.d||GD[x.g])}</p>
   <dl>${SPEC[x.g].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}<dt>Design code</dt><dd>${esc(x.c)}</dd></dl>
-  <div class="pact"><a class="btnx" href="contact.html#${encodeURIComponent(x.c)}">Enquire about ${esc(x.c)}</a><a class="btnx ghost" data-wa hidden href="#" target="_blank" rel="noopener">WhatsApp us</a><a class="btnx ghost" data-tel href="contact.html">Call the showroom</a></div>
+  <div class="pact"><a class="btnx" href="contact.html#${encodeURIComponent(x.c)}">Enquire about ${esc(x.c)}</a><a class="btnx ghost" data-wa href="https://wa.me/${WA}?text=${encodeURIComponent('Hi Cam Wood, I am interested in design '+x.c)}" target="_blank" rel="noopener">WhatsApp us</a><a class="btnx ghost" data-tel href="tel:+919580466287">Call the showroom</a></div>
   <div class="pnav"><a href="product.html#${encodeURIComponent(prev.c)}">← ${esc(prev.c)}</a><a href="catalogue.html#${famKey}">All ${esc(G[x.g])}</a><a href="product.html#${encodeURIComponent(next.c)}">${esc(next.c)} →</a></div></div>`;
   const rel=fam.filter(p=>p!==x).slice(Math.max(0,k-4),Math.max(0,k-4)+8);
   $('rel').innerHTML=rel.map(p=>`<a class="dc" href="product.html#${encodeURIComponent(p.c)}"><span class="im"><img src="${esc(p.img)}" alt="Design ${esc(p.c)}" loading="lazy"></span><span>${esc(p.c)}</span></a>`).join('');
@@ -129,11 +131,14 @@ if($('f')){const fi=$('fi');fi.innerHTML=Object.values(G).map(n=>`<option>${n}</
  $('f').addEventListener('submit',async e=>{e.preventDefault();const n=$('fn'),c=$('fc'),btn=$('f').querySelector('.send');[n,c].forEach(x=>x.style.borderColor='');
   if(!n.value.trim()){n.focus();n.style.borderColor='#d98f7a';return}if(!c.value.trim()){c.focus();c.style.borderColor='#d98f7a';return}
   const body={name:n.value.trim(),contact:c.value.trim(),interest:fi.value,code:$('fd').value.trim(),message:$('fm').value.trim(),website:$('fw').value};
+  const waUrl='https://wa.me/'+WA+'?text='+encodeURIComponent(['Hi Cam Wood, I would like to enquire.','Name: '+body.name,'Contact: '+body.contact,'Interested in: '+body.interest,body.code&&'Design code: '+body.code,body.message&&'Details: '+body.message].filter(Boolean).join('\n'));
+  const viaWa=t=>{const a=document.createElement('a');a.href=waUrl;a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp';a.style.textDecoration='underline';$('ok').textContent=t+' ';$('ok').append(a);$('ok').classList.add('show')};
+  if(!hasServer){if(body.website)return;window.open(waUrl,'_blank','noopener');viaWa(`Almost done, ${body.name}. Press send in WhatsApp to complete your enquiry. If it didn't open, tap here:`);return}
   btn.disabled=true;btn.textContent='SENDING…';let msg='',ok=false;
   try{const r=await fetch('api/enquiry.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>null);
    if(r.ok&&d&&d.ok){ok=true;msg=`Thank you, ${body.name}. Your enquiry about ${body.interest}${body.code?' ('+body.code+')':''} has reached our team. We'll call you back shortly.`}
    else if(d&&d.errors){const k=Object.keys(d.errors)[0];const el=k==='name'?n:c;el.style.borderColor='#d98f7a';el.focus();msg=d.errors[k]}
    else if(d&&d.error)msg=d.error;else throw 0}
-  catch(_){msg=`Thank you, ${body.name}. This preview isn't connected to the server, so please call or WhatsApp us to complete your enquiry.`;ok=true}
+  catch(_){btn.disabled=false;btn.textContent='SEND ENQUIRY';viaWa('We could not send your enquiry. Please send it on WhatsApp instead:');return}
   btn.disabled=false;btn.textContent='SEND ENQUIRY';$('ok').textContent=msg;$('ok').classList.add('show');if(ok)$('f').style.display='none'})}
 }
