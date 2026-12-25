@@ -63,9 +63,9 @@ function protect_dirs(): void {
 
 function seed(PDO $pdo): void {
     $defaults = [
-        'address' => '12 Main Road, City Centre',
-        'hours' => 'Tue to Sun, 11:00 to 19:30',
-        'phone' => '+91 98765 43210',
+        'address' => 'S.14/81-A-4-1-B, Maldahiya, Ground Floor, Front of Singh Medical & Research Centre, Varanasi, Uttar Pradesh – 221002.',
+        'hours' => 'Monday – Saturday, 10:00 AM – 9:00 PM',
+        'phone' => '9580466287',
         'whatsapp' => '',
         'email' => '',
         'notify_email' => '',
