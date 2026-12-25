@@ -207,3 +207,14 @@ footer.ft{background:#060d12;padding:clamp(56px,7vw,90px) max(5vw,18px) 30px;col
 @media(max-width:600px){.ft .g{grid-template-columns:1fr}.fams{gap:12px}.fam .fb{padding:12px 12px}.fam b{font-size:19px}.fam i{display:none}.phero{min-height:52svh;padding-top:110px}.phero p{font-size:15px}.pimg img{max-height:60svh}.pinfo dl{grid-template-columns:1fr;gap:2px}.pinfo dd{margin-bottom:10px}.pact .btnx{flex:1 1 100%}#rel{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}}
 
 .nav-phone{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.1em;text-decoration:none;color:#f4e9d8;border:1px solid rgba(232,218,194,.42);padding:9px 13px;white-space:nowrap;transition:background .2s,color .2s}.nav-phone:hover{background:#f2eadc;color:#17130f}@media(max-width:900px){.nav-phone{font-size:9px;padding:7px 9px;margin-left:auto;margin-right:12px}}@media(max-width:560px){.nav-phone{font-size:8px;padding:6px 7px;letter-spacing:0;margin-right:8px}}
+
+/* Company lockup: reuse the original Cam Wood wordmark without the outdated unit line. */
+.company-lockup{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;width:min(300px,70vw);margin:0 auto 34px}
+.company-lockup img{display:block;width:100%;height:auto;max-height:76px;object-fit:contain}
+.company-lockup span{font:500 clamp(12px,1.5vw,16px)/1.25 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#17242a}
+.company-lockup small{font:400 11px/1.2 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9b8050}
+.company-lockup.light{width:min(260px,70vw);align-items:flex-start;text-align:left;margin:0 0 18px}
+.company-lockup.light img{max-height:64px}
+.company-lockup.light span{font-size:11px;color:#f4efe3;letter-spacing:.1em}
+.company-lockup.light small{color:#c6a15b;font-size:9px}
+@media(max-width:560px){.company-lockup{width:min(250px,74vw)}.company-lockup.light{width:min(240px,70vw)}}
