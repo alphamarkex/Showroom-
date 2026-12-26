@@ -84,7 +84,7 @@ fetch('api/settings.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.rejec
 if($('fams')){const draw=()=>{
  const active=FAMS.filter(([k])=>countOf(k)>0);
  $('fams').innerHTML=active.map(([k,n,cover])=>{
-  const sample=(cover&&items.find(x=>String(x.c).toLowerCase()===cover.toLowerCase()))||items.find(x=>famOf(k).includes(x.g));
+  const sample=(cover&&items.find(x=>String(x.n||"").toLowerCase()===cover.toLowerCase()))||items.find(x=>famOf(k).includes(x.g));
   const src=sample?sample.img:'';
   return `<a class="fam rv" href="catalogue.html#${k}"><span class="fi">${src?`<img src="${esc(src)}" alt="${esc(n)}" loading="lazy" decoding="async">`:''}</span><span class="fb"><b>${esc(n)}</b><small>${countOf(k)} designs</small><i aria-hidden="true">→</i></span></a>`;
  }).join('');
