@@ -47,8 +47,7 @@ def normalize_folder(name):
 def main():
     archives = sorted(UPLOADS.glob("*.zip"))
     if not archives:
-        print("No ZIP found in uploads/catalogue/")
-        return 0
+        print("No ZIP found; checking extracted category folders instead.")
 
     imported = 0
 
