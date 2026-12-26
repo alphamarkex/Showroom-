@@ -13,16 +13,16 @@ const FAMS=[
  ["plank",G.plank,"Plank Door 01","plank-doors"],
  ["membrane",G.membrane,null,""],
  ["texture",G.texture,null,""],
- ["digital",G.digital,null,""],
+ ["digital",G.digital,"KD-05",""],
  ["glass",G.glass,null,""],
- ["windows","Windows & Jali Glass",null,""]
+ ["windows","Windows & Jali Glass","W-13",""]
 ];
 const STATIC=window.CW_ITEMS||[];
 const EXTRA=window.CW_EXTRA_ITEMS||[];
 let items=STATIC.map(([c,g])=>({c,g,n:"",d:"",img:`img/cat/${c}.jpg`})).concat(EXTRA);
 const famOf=f=>f==='windows'?['window','jali']:[f];
 const countOf=f=>items.filter(x=>famOf(f).includes(x.g)).length;
-const imageCard=(src,alt)=>`<span class="door-card-image">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`:``}</span>`;
+const imageCard=(src,alt,variant="")=>`<span class="door-box${variant?` ${variant}`:""}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`:``}</span>`;
 const familyLabel=g=>G[g]||(g==="window"||g==="jali"?"Windows & Jali Glass":String(g||"").replace(/^./,s=>s.toUpperCase()));
 let liveDone=null;
 const live=()=>liveDone||(liveDone=fetch('api/products.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
@@ -63,7 +63,7 @@ const frame=()=>{
   [[1,.1,.17,.3,.36],[2,.48,.54,.64,.7],[3,.76,.82,.9,.94]].forEach(([k,a,b,c,d])=>{const o=ease(seg(p,a,b))-ease(seg(p,c,d));tx[k].style.opacity=o;tx[k].style.transform=`translate3d(0,${(1-seg(p,a,b))*30-seg(p,c,d)*30}px,0) scale(${.96+.04*seg(p,a,b)})`});
   cue.style.opacity=.8-seg(p,0,.05);nav.classList.toggle('solid',r.bottom<80)}
  else nav.classList.toggle('solid',hero?hero.getBoundingClientRect().bottom<90:scrollY>40);
- if(!still)document.querySelectorAll('.ph img').forEach(s=>{const b=s.parentElement.getBoundingClientRect();if(b.bottom<-200||b.top>innerHeight+200)return;s.style.transform=`translate3d(0,${(b.top+b.height/2-innerHeight/2)/innerHeight*-40}px,0)`});
+ /* Product-card images stay static: no parallax or zoom that can clip door edges. */
 };
 let lenis=null;
 try{if(window.Lenis&&!still)lenis=window._lenis=new Lenis({duration:1.25,easing:x=>Math.min(1,1.001-Math.pow(2,-10*x)),smoothWheel:true,touchMultiplier:1.4})}catch(e){lenis=null}
@@ -86,9 +86,9 @@ fetch('api/settings.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.rejec
 if($('fams')){const draw=()=>{
  const active=FAMS.filter(([k])=>countOf(k)>0);
  $('fams').innerHTML=active.map(([k,n,cover])=>{
-  const sample=(cover&&items.find(x=>String(x.n||"").toLowerCase()===cover.toLowerCase()))||items.find(x=>famOf(k).includes(x.g));
+  const sample=(cover&&items.find(x=>String(x.n||x.c||"").toLowerCase()===cover.toLowerCase()))||items.find(x=>famOf(k).includes(x.g));
   const src=sample?sample.img:'';
-  return `<a class="fam rv" href="catalogue.html#${k}">${imageCard(src,n)}<span class="fb"><b>${esc(n)}</b><small>${countOf(k)} designs</small><i aria-hidden="true">→</i></span></a>`;
+  return `<a class="fam rv" href="catalogue.html#${k}">${imageCard(src,n,k==="windows"?"window-cover":"")}<span class="fb"><b>${esc(n)}</b><small>${countOf(k)} designs</small><i aria-hidden="true">→</i></span></a>`;
  }).join('');
  const total=active.reduce((sum,[k])=>sum+countOf(k),0);
  const subtitle=$('collectionSubtitle');
@@ -104,7 +104,7 @@ if($('pcs')){const meta={membrane:[["Finish","Membrane pressed"]],texture:[["Sur
    const sample=(cover&&items.find(x=>String(x.n||"").toLowerCase()===cover.toLowerCase()))||items.find(x=>famOf(k).includes(x.g));
    const src=sample?sample.img:'';
    const total=countOf(k);
-   return `<article class="pc"><div class="fr rv"><div class="ph">${src?`<img src="${esc(src)}" alt="${esc(n)}" loading="lazy" decoding="async">`:''}</div></div>
+   return `<article class="pc"><div class="fr rv">${imageCard(src,n,k==="windows"?"window-cover":"")}</div>
     <div class="cap rv"><div class="no">No. ${String(i+1).padStart(2,'0')}</div><h3>${esc(n)}</h3><p>${GD[k==='windows'?'jali':k]}</p><div class="spec"><span>Designs <b>${total}</b></span>${(meta[k]||[]).map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('')}</div><a class="more" href="catalogue.html#${k}">VIEW ALL DESIGNS →</a></div></article>`;
   }).join('');
   const subtitle=$('collectionSubtitle');
@@ -123,7 +123,7 @@ if($('grid')){
  const title=()=>{const f=F.find(([k])=>k===flt);if($('catTitle'))$('catTitle').innerHTML=flt==='all'?'The <span class="scr">Catalogue</span>':esc(f?f[1]:familyLabel(flt))};
  const activeFilters=()=>[["all","All"],...F].filter(([k])=>k==="all"||items.some(x=>inF(x,k)));
  const chips=()=>{$('chips').innerHTML=activeFilters().map(([k,l])=>{const n=k==="all"?items.length:items.filter(x=>inF(x,k)).length;return `<button type="button" data-f="${k}" aria-pressed="${k===flt}">${esc(l)}<small>${n}</small></button>`}).join('')};
- const draw=()=>{list=items.filter(x=>inF(x,flt));$('grid').innerHTML=list.slice(0,shown).map((x,i)=>`<button class="dc" type="button" data-i="${i}" aria-label="View ${esc(x.n||x.c)}">${imageCard(x.img,x.n||x.c)}<span class="door-card-caption"><b>${esc(x.n||x.c)}</b><small>${esc(familyLabel(x.g))}</small></span></button>`).join('');$('more').style.display=shown<list.length?'block':'none';$('more').textContent=`LOAD MORE (${list.length-Math.min(shown,list.length)} remaining)`;title()};
+ const draw=()=>{list=items.filter(x=>inF(x,flt));$('grid').innerHTML=list.slice(0,shown).map((x,i)=>`<button class="dc" type="button" data-i="${i}" aria-label="View ${esc(x.n||x.c)}">${imageCard(x.img,x.n||x.c,(x.g==="window"||x.g==="jali")?"window-cover":"")}<span class="door-card-caption"><b>${esc(x.n||x.c)}</b><small>${esc(familyLabel(x.g))}</small></span></button>`).join('');$('more').style.display=shown<list.length?'block':'none';$('more').textContent=`LOAD MORE (${list.length-Math.min(shown,list.length)} remaining)`;title()};
  const setF=f=>{flt=f;shown=24;chips();draw();history.replaceState(null,'',f==='all'?location.pathname:'#'+f)};
  $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setF(b.dataset.f)});
  addEventListener('hashchange',()=>{const f=fromHash();if(f!==flt){flt=f;shown=24;chips();draw()}});
