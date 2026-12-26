@@ -22,6 +22,8 @@ const EXTRA=window.CW_EXTRA_ITEMS||[];
 let items=STATIC.map(([c,g])=>({c,g,n:"",d:"",img:`img/cat/${c}.jpg`})).concat(EXTRA);
 const famOf=f=>f==='windows'?['window','jali']:[f];
 const countOf=f=>items.filter(x=>famOf(f).includes(x.g)).length;
+const imageCard=(src,alt)=>`<span class="door-card-image">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`:``}</span>`;
+const familyLabel=g=>G[g]||(g==="window"||g==="jali"?"Windows & Jali Glass":String(g||"").replace(/^./,s=>s.toUpperCase()));
 let liveDone=null;
 const live=()=>liveDone||(liveDone=fetch('api/products.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   if(d&&Array.isArray(d.products)&&d.products.length)items=d.products.filter(p=>G[p.family]).map(p=>({c:String(p.code),g:p.family,n:String(p.name||''),d:String(p.description||''),img:String(p.image||'')})).concat(EXTRA);
@@ -86,7 +88,7 @@ if($('fams')){const draw=()=>{
  $('fams').innerHTML=active.map(([k,n,cover])=>{
   const sample=(cover&&items.find(x=>String(x.n||"").toLowerCase()===cover.toLowerCase()))||items.find(x=>famOf(k).includes(x.g));
   const src=sample?sample.img:'';
-  return `<a class="fam rv" href="catalogue.html#${k}"><span class="fi">${src?`<img src="${esc(src)}" alt="${esc(n)}" loading="lazy" decoding="async">`:''}</span><span class="fb"><b>${esc(n)}</b><small>${countOf(k)} designs</small><i aria-hidden="true">→</i></span></a>`;
+  return `<a class="fam rv" href="catalogue.html#${k}">${imageCard(src,n)}<span class="fb"><b>${esc(n)}</b><small>${countOf(k)} designs</small><i aria-hidden="true">→</i></span></a>`;
  }).join('');
  const total=active.reduce((sum,[k])=>sum+countOf(k),0);
  const subtitle=$('collectionSubtitle');
@@ -114,27 +116,25 @@ if($('pcs')){const meta={membrane:[["Finish","Membrane pressed"]],texture:[["Sur
 
 /* ---------- catalogue page ---------- */
 let list=[],li=0;
-if($('grid')){const F=[["all","All"],["membrane","Membrane"],["texture","Texture"],["plain","Single – Plain Panel"],["carved","Single – Carved & Designer"],["god","Single – God Designs"],["double","Double"],["plank","Plank Doors"],["digital","Digital"],["glass","Glass Doors"],["windows","Windows"]];
- const inF=(x,f)=>f==='all'||famOf(f).includes(x.g);
- const fromHash=()=>{const h=location.hash.slice(1);return F.some(([k])=>k===h)?h:'all'};
- let flt=fromHash(),shown=24;
- const title=()=>{const f=F.find(([k])=>k===flt);if($('catTitle'))$('catTitle').innerHTML=flt==='all'?'The <span class="scr">Catalogue</span>':`${esc(flt==='windows'?'Windows & Jali Glass':G[flt])}`};
- const chips=()=>{$('chips').innerHTML=F.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===flt}">${l}<small>${items.filter(x=>inF(x,k)).length}</small></button>`).join('')};
- const draw=()=>{list=items.filter(x=>inF(x,flt));$('grid').innerHTML=list.slice(0,shown).map((x,i)=>`<button class="dc" type="button" data-i="${i}"><span class="im"><img src="${esc(x.img)}" alt="Design ${esc(x.c)}" loading="lazy" decoding="async"></span><span>${esc(x.c)}</span></button>`).join('');
-  $('more').style.display=shown<list.length?'block':'none';$('more').textContent=`SHOW MORE DESIGNS (${list.length-Math.min(shown,list.length)})`;title()};
+if($('grid')){
+ const F=[["membrane","Membrane"],["texture","Texture"],["plain","Single – Plain Panel"],["carved","Single – Carved & Designer"],["god","Single – God Designs"],["double","Double"],["plank","Plank Doors"],["digital","Digital"],["glass","Glass Doors"],["windows","Windows & Jali"]];
+ const inF=(x,f)=>f==='all'||famOf(f).includes(x.g), fromHash=()=>{const h=location.hash.slice(1);return h==='all'||F.some(([k])=>k===h)?h:'all'};
+ let flt=fromHash(),shown=24,waNumber="";
+ const title=()=>{const f=F.find(([k])=>k===flt);if($('catTitle'))$('catTitle').innerHTML=flt==='all'?'The <span class="scr">Catalogue</span>':esc(f?f[1]:familyLabel(flt))};
+ const activeFilters=()=>[["all","All"],...F].filter(([k])=>k==="all"||items.some(x=>inF(x,k)));
+ const chips=()=>{$('chips').innerHTML=activeFilters().map(([k,l])=>{const n=k==="all"?items.length:items.filter(x=>inF(x,k)).length;return `<button type="button" data-f="${k}" aria-pressed="${k===flt}">${esc(l)}<small>${n}</small></button>`}).join('')};
+ const draw=()=>{list=items.filter(x=>inF(x,flt));$('grid').innerHTML=list.slice(0,shown).map((x,i)=>`<button class="dc" type="button" data-i="${i}" aria-label="View ${esc(x.n||x.c)}"><span class="door-card-image"><img src="${esc(x.img)}" alt="${esc(x.n||x.c)}" loading="lazy" decoding="async"></span><span class="door-card-caption"><b>${esc(x.n||x.c)}</b><small>${esc(familyLabel(x.g))}</small></span></button>`).join('');$('more').style.display=shown<list.length?'block':'none';$('more').textContent=`LOAD MORE (${list.length-Math.min(shown,list.length)} remaining)`;title()};
  const setF=f=>{flt=f;shown=24;chips();draw();history.replaceState(null,'',f==='all'?location.pathname:'#'+f)};
  $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setF(b.dataset.f)});
  addEventListener('hashchange',()=>{const f=fromHash();if(f!==flt){flt=f;shown=24;chips();draw()}});
  $('more').onclick=()=>{shown+=24;draw()};chips();draw();live().then(()=>{chips();draw()});
  const lb=$('lb');
- const show=i=>{li=(i+list.length)%list.length;const x=list[li];$('lbi').src=x.img;$('lbi').alt=`Design ${x.c}`;$('lbc').textContent=x.n||x.c;$('lbg').textContent=x.n||G[x.g]||'';$('lbd').textContent=x.d||GD[x.g]||'';
-  $('lbe').href='contact.html#'+encodeURIComponent(x.c);$('lbv').href='product.html#'+encodeURIComponent(x.c)};
+ const show=i=>{li=(i+list.length)%list.length;const x=list[li];$('lbi').src=x.img;$('lbi').alt=x.n||x.c;$('lbc').textContent=x.n||x.c;$('lbg').textContent=familyLabel(x.g);$('lbd').textContent=x.d||GD[x.g]||'';$('lbe').href='contact.html#'+encodeURIComponent(x.c);$('lbv').href='product.html#'+encodeURIComponent(x.c);const wa=$('lbwa');if(wa){wa.href=waNumber?'https://wa.me/'+waNumber+'?text='+encodeURIComponent('Hi, I am interested in '+(x.n||x.c)+' ('+x.c+'). Please share details and pricing.'):'#';wa.hidden=!waNumber}};
  $('grid').addEventListener('click',e=>{const b=e.target.closest('.dc');if(!b)return;show(+b.dataset.i);lb.classList.add('open');if(lenis)lenis.stop();$('lbx').focus()});
- const close=()=>{lb.classList.remove('open');if(lenis)lenis.start()};
- $('lbx').onclick=close;$('lbp').onclick=()=>show(li-1);$('lbn').onclick=()=>show(li+1);
- lb.addEventListener('click',e=>{if(e.target===lb)close()});
- document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)})}
-
+ const close=()=>{lb.classList.remove('open');if(lenis)lenis.start()};$('lbx').onclick=close;$('lbp').onclick=()=>show(li-1);$('lbn').onclick=()=>show(li+1);lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+ fetch('api/settings.php',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{waNumber=String(d&&d.whatsapp||'').replace(/\\D/g,'');if(lb.classList.contains('open'))show(li)}).catch(()=>{});
+}
 /* ---------- product page ---------- */
 if($('prod')){const render=()=>{const code=decodeURIComponent(location.hash.slice(1)).toUpperCase();const x=items.find(p=>p.c.toUpperCase()===code);
   if(!x){$('prod').innerHTML=`<div class="pnf"><h1>Design not found</h1><p>${code?esc(code)+' is not in the catalogue right now.':'Choose a design from the catalogue.'}</p><a class="btnx" href="catalogue.html">Browse the catalogue</a></div>`;$('rel').innerHTML='';return}
