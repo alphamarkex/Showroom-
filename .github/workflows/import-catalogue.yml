@@ -3,8 +3,7 @@ name: Import catalogue ZIP
 on:
   push:
     paths:
-      - "uploads/catalogue/*.zip"
-      - "uploads/catalogue/**/*.zip"
+      - "uploads/catalogue/**"
       - "scripts/import_catalogue_zip.py"
       - ".github/workflows/import-catalogue.yml"
 
