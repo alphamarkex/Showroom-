@@ -18,10 +18,32 @@ CATEGORIES = {
     "double-doors": ("double", "DD"),
     "plank-doors": ("plank", "PD"),
 }
+
+# Accept both the canonical folder names and the numbered folder labels used
+# in Door_Images.zip (for example, "1 Single Doors - Plain Panel").
+CATEGORY_ALIASES = {
+    "single-doors-plain-panel": "single-doors-plain-panel",
+    "1-single-doors-plain-panel": "single-doors-plain-panel",
+    "single-doors-carved-designer": "single-doors-carved-designer",
+    "2-single-doors-carved-and-designer": "single-doors-carved-designer",
+    "single-doors-god-designs": "single-doors-god-designs",
+    "3-single-doors-god-designs": "single-doors-god-designs",
+    "double-doors": "double-doors",
+    "4-double-doors": "double-doors",
+    "plank-doors": "plank-doors",
+    "5-plank-doors": "plank-doors",
+}
+
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
+
 
 def safe_name(name):
     return Path(name).name
+
+
+def normalize_folder(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
 
 def main():
     archives = sorted(UPLOADS.glob("*.zip"))
@@ -29,6 +51,7 @@ def main():
         print("No ZIP found in uploads/catalogue/")
         return 0
 
+    imported = 0
     for archive in archives:
         print(f"Importing {archive.name}")
         with ZipFile(archive) as zf:
@@ -36,7 +59,11 @@ def main():
                 if info.is_dir():
                     continue
                 parts = Path(info.filename.replace("\\", "/")).parts
-                category = next((part.lower() for part in parts if part.lower() in CATEGORIES), None)
+                category = None
+                for part in parts[:-1]:
+                    category = CATEGORY_ALIASES.get(normalize_folder(part))
+                    if category:
+                        break
                 ext = Path(info.filename).suffix.lower()
                 if not category or ext not in IMAGE_EXTS:
                     continue
@@ -46,16 +73,19 @@ def main():
                 target_dir = DEST / category
                 target_dir.mkdir(parents=True, exist_ok=True)
                 (target_dir / filename).write_bytes(zf.read(info))
+                imported += 1
 
     items = []
     for folder, (family, prefix) in CATEGORIES.items():
         directory = DEST / folder
         if not directory.exists():
             continue
-        files = sorted((p for p in directory.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTS),
-                       key=lambda p: p.name.lower())
+        files = sorted(
+            (p for p in directory.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTS),
+            key=lambda p: p.name.lower(),
+        )
         for index, path in enumerate(files, 1):
-            match = re.search(r"(\d+)", path.stem)
+            match = re.search(r"(\\d+)", path.stem)
             number = match.group(1).zfill(2) if match else str(index).zfill(2)
             code = f"{prefix}-{number}"
             items.append({
@@ -71,10 +101,12 @@ def main():
         "window.CW_EXTRA_ITEMS = " + json.dumps(items, ensure_ascii=False, indent=2) + ";\n",
         encoding="utf-8",
     )
+    print(f"Imported {imported} image files.")
     print(f"Catalogue manifest generated with {len(items)} images.")
     if not items:
         print("WARNING: No images found. Ensure the ZIP contains the five named category folders.")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
