@@ -27,6 +27,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p img/catalogue
           git add img/catalogue js/catalogue-extra.js
           if ! git diff --cached --quiet; then
             git commit -m "Automatically import catalogue images"
