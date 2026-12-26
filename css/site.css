@@ -298,3 +298,11 @@ footer.ft{background:#060d12;padding:clamp(56px,7vw,90px) max(5vw,18px) 30px;col
 @media(max-width:900px){.gal .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:760px){.coll .door-box{max-width:520px;margin:0 auto}}
 @media(max-width:600px){.gal .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.gal .door-card-caption{padding:10px}.gal .door-card-caption b{font-size:16px}.gal .door-card-caption small{font-size:10px}.lb #lbi{width:min(76vw,360px);height:48svh;padding:12px}.lb .meta{width:100%}.lb .row2{justify-content:center;flex-wrap:wrap}.lb .go{padding:0 16px;font-size:10px}}
+
+/* Explicitly cancel legacy global hover zoom on all shared door images. */
+.fam:hover .door-box img,.fam:focus-visible .door-box img,
+.dc:hover .door-box img,.dc:focus-visible .door-box img{
+  transform:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
