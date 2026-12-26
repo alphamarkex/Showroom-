@@ -51,6 +51,23 @@ def main():
         return 0
 
     imported = 0
+
+    # Also accept images uploaded directly as extracted category folders.
+    # GitHub's web uploader commonly expands ZIP contents into these folders.
+    for folder in sorted(p for p in UPLOADS.iterdir() if p.is_dir()):
+        category = CATEGORY_ALIASES.get(normalize_folder(folder.name))
+        if not category:
+            continue
+        target_dir = DEST / category
+        target_dir.mkdir(parents=True, exist_ok=True)
+        for source in sorted(folder.rglob("*")):
+            if not source.is_file() or source.suffix.lower() not in IMAGE_EXTS:
+                continue
+            if source.name.startswith("."):
+                continue
+            (target_dir / safe_name(source.name)).write_bytes(source.read_bytes())
+            imported += 1
+
     for archive in archives:
         print(f"Importing {archive.name}")
         with ZipFile(archive) as zf:
