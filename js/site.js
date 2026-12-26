@@ -123,7 +123,7 @@ if($('grid')){
  const title=()=>{const f=F.find(([k])=>k===flt);if($('catTitle'))$('catTitle').innerHTML=flt==='all'?'The <span class="scr">Catalogue</span>':esc(f?f[1]:familyLabel(flt))};
  const activeFilters=()=>[["all","All"],...F].filter(([k])=>k==="all"||items.some(x=>inF(x,k)));
  const chips=()=>{$('chips').innerHTML=activeFilters().map(([k,l])=>{const n=k==="all"?items.length:items.filter(x=>inF(x,k)).length;return `<button type="button" data-f="${k}" aria-pressed="${k===flt}">${esc(l)}<small>${n}</small></button>`}).join('')};
- const draw=()=>{list=items.filter(x=>inF(x,flt));$('grid').innerHTML=list.slice(0,shown).map((x,i)=>`<button class="dc" type="button" data-i="${i}" aria-label="View ${esc(x.n||x.c)}"><span class="door-card-image"><img src="${esc(x.img)}" alt="${esc(x.n||x.c)}" loading="lazy" decoding="async"></span><span class="door-card-caption"><b>${esc(x.n||x.c)}</b><small>${esc(familyLabel(x.g))}</small></span></button>`).join('');$('more').style.display=shown<list.length?'block':'none';$('more').textContent=`LOAD MORE (${list.length-Math.min(shown,list.length)} remaining)`;title()};
+ const draw=()=>{list=items.filter(x=>inF(x,flt));$('grid').innerHTML=list.slice(0,shown).map((x,i)=>`<button class="dc" type="button" data-i="${i}" aria-label="View ${esc(x.n||x.c)}">${imageCard(x.img,x.n||x.c)}<span class="door-card-caption"><b>${esc(x.n||x.c)}</b><small>${esc(familyLabel(x.g))}</small></span></button>`).join('');$('more').style.display=shown<list.length?'block':'none';$('more').textContent=`LOAD MORE (${list.length-Math.min(shown,list.length)} remaining)`;title()};
  const setF=f=>{flt=f;shown=24;chips();draw();history.replaceState(null,'',f==='all'?location.pathname:'#'+f)};
  $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setF(b.dataset.f)});
  addEventListener('hashchange',()=>{const f=fromHash();if(f!==flt){flt=f;shown=24;chips();draw()}});
@@ -133,7 +133,7 @@ if($('grid')){
  $('grid').addEventListener('click',e=>{const b=e.target.closest('.dc');if(!b)return;show(+b.dataset.i);lb.classList.add('open');if(lenis)lenis.stop();$('lbx').focus()});
  const close=()=>{lb.classList.remove('open');if(lenis)lenis.start()};$('lbx').onclick=close;$('lbp').onclick=()=>show(li-1);$('lbn').onclick=()=>show(li+1);lb.addEventListener('click',e=>{if(e.target===lb)close()});
  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
- fetch('api/settings.php',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{waNumber=String(d&&d.whatsapp||'').replace(/\\D/g,'');if(lb.classList.contains('open'))show(li)}).catch(()=>{});
+ fetch('api/settings.php',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{waNumber=String(d&&d.whatsapp||'').replace(/\D/g,'');if(lb.classList.contains('open'))show(li)}).catch(()=>{});
 }
 /* ---------- product page ---------- */
 if($('prod')){const render=()=>{const code=decodeURIComponent(location.hash.slice(1)).toUpperCase();const x=items.find(p=>p.c.toUpperCase()===code);
