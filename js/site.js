@@ -70,12 +70,12 @@ fetch('api/settings.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.rejec
  if($('sNote'))$('sNote').hidden=true}).catch(()=>{});
 
 /* ---------- home: family cards ---------- */
-if($('fams')){const draw=()=>{$('fams').innerHTML=FAMS.map(([k,n,img])=>`<a class="fam rv" href="catalogue.html#${k}"><span class="fi"><img src="img/${img}.jpg" alt="${esc(n)}" loading="lazy"></span><span class="fb"><b>${esc(n)}</b><small>${countOf(k)} designs</small><i>→</i></span></a>`).join('');watch()};draw();live().then(draw)}
+if($('fams')){const draw=()=>{$('fams').innerHTML=FAMS.map(([k,n,img])=>{const sample=items.find(x=>famOf(k).includes(x.g));const src=sample?sample.img:(img?`img/${img}.jpg`:'');return `<a class="fam rv" href="catalogue.html#${k}"><span class="fi">${src?`<img src="${esc(src)}" alt="${esc(n)}" loading="lazy">`:''}</span><span class="fb"><b>${esc(n)}</b><small>${countOf(k)} designs</small><i>→</i></span></a>`}).join('');watch()};draw();live().then(draw)}
 
 /* ---------- collection page ---------- */
 if($('pcs')){const meta={membrane:[["Codes","CW-002 to CW-072"],["Finish","Membrane pressed"]],texture:[["Codes","CW-073 to CW-108"],["Surface","Textured grain"]],double:[["Codes","CW-109 to CW-120"],["Leaves","Twin"]],digital:[["Codes","KD-02 to KD-49"],["Print","High-definition"]],glass:[["Codes","W-06 to W-10"],["Glass","Frosted"]],windows:[["Codes","W-01 to W-05, W-11 to W-15"],["Types","Solid wood, jali & glass"]]};
- const draw=()=>{$('pcs').innerHTML=FAMS.map(([k,n,img],i)=>`<article class="pc"><div class="fr rv"><div class="ph"><img src="img/${img}.jpg" alt="${esc(n)}" loading="lazy" decoding="async"></div></div>
- <div class="cap rv"><div class="no">No. 0${i+1}</div><h3>${esc(n)}</h3><p>${GD[k==='windows'?'jali':k]}</p><div class="spec"><span>Designs <b>${countOf(k)}</b></span>${meta[k].map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('')}</div><a class="more" href="catalogue.html#${k}">VIEW ALL DESIGNS →</a></div></article>`).join('');watch()};
+ const draw=()=>{$('pcs').innerHTML=FAMS.map(([k,n,img],i)=>{const sample=items.find(x=>famOf(k).includes(x.g));const src=sample?sample.img:(img?`img/${img}.jpg`:'');return `<article class="pc"><div class="fr rv"><div class="ph">${src?`<img src="${esc(src)}" alt="${esc(n)}" loading="lazy" decoding="async">`:''}</div></div>
+ <div class="cap rv"><div class="no">No. 0${i+1}</div><h3>${esc(n)}</h3><p>${GD[k==='windows'?'jali':k]}</p><div class="spec"><span>Designs <b>${countOf(k)}</b></span>${meta[k].map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('')}</div><a class="more" href="catalogue.html#${k}">VIEW ALL DESIGNS →</a></div></article>`}).join('');watch()};
  draw();live().then(draw)}
 
 /* ---------- catalogue page ---------- */
