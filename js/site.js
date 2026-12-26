@@ -2,17 +2,18 @@
 {
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
-const G={membrane:"Membrane Doors",texture:"Texture Doors",double:"Double Doors",digital:"Digital Doors",glass:"Glass Doors",window:"Solid Wood Windows",jali:"Jali & Glass Windows"};
-const GD={membrane:"Pure in look and feel, with smooth, clean surfaces pressed with elegant carved patterns.",texture:"Deep, tactile grain textures in rich tones, from honey teak to dark wenge.",double:"Grand twin-leaf entrances for main doors, pooja rooms and wide openings.",digital:"Vivid printed designs, from florals and abstracts to devotional art, sealed under a lasting finish.",glass:"Wooden doors with frosted glass panels that let soft light flow between rooms.",window:"Solid wood window frames in classic and arched styles.",jali:"Windows and doors combining fine jali mesh with glass for light, air and privacy."};
-const SPEC={membrane:[["Material","100% seasoned, treated wood"],["Surface","Membrane pressed"],["Sizes","Made to measure"]],texture:[["Material","100% seasoned, treated wood"],["Surface","Textured grain finish"],["Sizes","Made to measure"]],double:[["Leaves","Twin"],["Material","Seasoned, treated wood"],["Use","Main doors, pooja rooms"]],digital:[["Print","High-definition digital"],["Finish","Sealed, lasting coat"],["Sizes","Made to measure"]],glass:[["Glass","Frosted panels"],["Frame","Solid wood"],["Sizes","Made to measure"]],window:[["Frame","Solid wood"],["Styles","Classic and arched"],["Sizes","Made to measure"]],jali:[["Panel","Jali mesh with glass"],["Frame","Solid wood"],["Sizes","Made to measure"]]};
-const FAMS=[["membrane","Membrane Doors","cat_membrane"],["texture","Texture Doors","cat_texture"],["double","Double Doors","cat_double"],["digital","Digital Doors","cat_digital2"],["glass","Glass Doors","cat_glass"],["windows","Windows & Jali Glass","cat_jali"]];
+const G={membrane:"Membrane Doors",texture:"Texture Doors",double:"Double Doors",digital:"Digital Doors",glass:"Glass Doors",window:"Solid Wood Windows",jali:"Jali & Glass Windows",plain:"Single Doors – Plain Panel",carved:"Single Doors – Carved & Designer",god:"Single Doors – God Designs",plank:"Plank Doors"};
+const GD={membrane:"Pure in look and feel, with smooth, clean surfaces pressed with elegant carved patterns.",texture:"Deep, tactile grain textures in rich tones, from honey teak to dark wenge.",double:"Grand twin-leaf entrances for main doors, pooja rooms and wide openings.",digital:"Vivid printed designs, from florals and abstracts to devotional art, sealed under a lasting finish.",glass:"Wooden doors with frosted glass panels that let soft light flow between rooms.",window:"Solid wood window frames in classic and arched styles.",jali:"Windows and doors combining fine jali mesh with glass for light, air and privacy.",plain:"Clean single-door designs with simple, elegant panel detailing.",carved:"Decorative single doors with carved and designer patterns.",god:"Single-door designs featuring devotional artwork.",plank:"Classic plank-style doors."};
+const SPEC={membrane:[["Material","100% seasoned, treated wood"],["Surface","Membrane pressed"],["Sizes","Made to measure"]],texture:[["Material","100% seasoned, treated wood"],["Surface","Textured grain finish"],["Sizes","Made to measure"]],double:[["Leaves","Twin"],["Material","Seasoned, treated wood"],["Use","Main doors, pooja rooms"]],digital:[["Print","High-definition digital"],["Finish","Sealed, lasting coat"],["Sizes","Made to measure"]],glass:[["Glass","Frosted panels"],["Frame","Solid wood"],["Sizes","Made to measure"]],window:[["Frame","Solid wood"],["Styles","Classic and arched"],["Sizes","Made to measure"]],jali:[["Panel","Jali mesh with glass"],["Frame","Solid wood"],["Sizes","Made to measure"]],plain:[["Type","Single door"],["Design","Plain panel"],["Sizes","Made to measure"]],carved:[["Type","Single door"],["Design","Carved / designer"],["Sizes","Made to measure"]],god:[["Type","Single door"],["Design","Devotional artwork"],["Sizes","Made to measure"]],plank:[["Type","Plank door"],["Sizes","Made to measure"]]};
+const FAMS=[["membrane","Membrane Doors","cat_membrane"],["texture","Texture Doors","cat_texture"],["plain",G.plain,"catalogue/single-doors-plain-panel/Single Door 01.jpg"],["carved",G.carved,"catalogue/single-doors-carved-designer/Single Door 22.jpg"],["god",G.god,"catalogue/single-doors-god-designs/Single Door 24.jpg"],["double","Double Doors","cat_double"],["plank",G.plank,"catalogue/plank-doors/Plank Door 01.jpg"],["digital","Digital Doors","cat_digital2"],["glass","Glass Doors","cat_glass"],["windows","Windows & Jali Glass","cat_jali"]];
 const STATIC=window.CW_ITEMS||[];
-let items=STATIC.map(([c,g])=>({c,g,n:"",d:"",img:`img/cat/${c}.jpg`}));
+const EXTRA=window.CW_EXTRA_ITEMS||[];
+let items=STATIC.map(([c,g])=>({c,g,n:"",d:"",img:`img/cat/${c}.jpg`})).concat(EXTRA);
 const famOf=f=>f==='windows'?['window','jali']:[f];
 const countOf=f=>items.filter(x=>famOf(f).includes(x.g)).length;
 let liveDone=null;
 const live=()=>liveDone||(liveDone=fetch('api/products.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
-  if(d&&Array.isArray(d.products)&&d.products.length)items=d.products.filter(p=>G[p.family]).map(p=>({c:String(p.code),g:p.family,n:String(p.name||''),d:String(p.description||''),img:String(p.image||'')}));
+  if(d&&Array.isArray(d.products)&&d.products.length)items=d.products.filter(p=>G[p.family]).map(p=>({c:String(p.code),g:p.family,n:String(p.name||''),d:String(p.description||''),img:String(p.image||'')})).concat(EXTRA);
   return items}).catch(()=>items));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const codeRe=/^[A-Z0-9][A-Z0-9-]{0,39}$/;
@@ -79,7 +80,7 @@ if($('pcs')){const meta={membrane:[["Codes","CW-002 to CW-072"],["Finish","Membr
 
 /* ---------- catalogue page ---------- */
 let list=[],li=0;
-if($('grid')){const F=[["all","All"],["membrane","Membrane"],["texture","Texture"],["double","Double"],["digital","Digital"],["glass","Glass Doors"],["windows","Windows"]];
+if($('grid')){const F=[["all","All"],["membrane","Membrane"],["texture","Texture"],["plain","Single – Plain Panel"],["carved","Single – Carved & Designer"],["god","Single – God Designs"],["double","Double"],["plank","Plank Doors"],["digital","Digital"],["glass","Glass Doors"],["windows","Windows"]];
  const inF=(x,f)=>f==='all'||famOf(f).includes(x.g);
  const fromHash=()=>{const h=location.hash.slice(1);return F.some(([k])=>k===h)?h:'all'};
  let flt=fromHash(),shown=24;
@@ -92,7 +93,7 @@ if($('grid')){const F=[["all","All"],["membrane","Membrane"],["texture","Texture
  addEventListener('hashchange',()=>{const f=fromHash();if(f!==flt){flt=f;shown=24;chips();draw()}});
  $('more').onclick=()=>{shown+=24;draw()};chips();draw();live().then(()=>{chips();draw()});
  const lb=$('lb');
- const show=i=>{li=(i+list.length)%list.length;const x=list[li];$('lbi').src=x.img;$('lbi').alt=`Design ${x.c}`;$('lbc').textContent=x.c;$('lbg').textContent=x.n||G[x.g]||'';$('lbd').textContent=x.d||GD[x.g]||'';
+ const show=i=>{li=(i+list.length)%list.length;const x=list[li];$('lbi').src=x.img;$('lbi').alt=`Design ${x.c}`;$('lbc').textContent=x.n||x.c;$('lbg').textContent=x.n||G[x.g]||'';$('lbd').textContent=x.d||GD[x.g]||'';
   $('lbe').href='contact.html#'+encodeURIComponent(x.c);$('lbv').href='product.html#'+encodeURIComponent(x.c)};
  $('grid').addEventListener('click',e=>{const b=e.target.closest('.dc');if(!b)return;show(+b.dataset.i);lb.classList.add('open');if(lenis)lenis.stop();$('lbx').focus()});
  const close=()=>{lb.classList.remove('open');if(lenis)lenis.start()};
