@@ -248,3 +248,25 @@ footer.ft{background:#060d12;padding:clamp(56px,7vw,90px) max(5vw,18px) 30px;col
 .coll .pc .fr:hover .ph{border-color:#16a9b9;box-shadow:0 0 0 1px rgba(22,169,185,.16),0 24px 50px -34px #000}
 .coll .cap .spec span:first-child b{color:#aebbc0}
 @media(max-width:760px){.coll .pc{grid-template-columns:1fr;gap:24px;margin-bottom:68px}.coll .pc:nth-child(even) .fr{order:0}.coll .ph{max-width:520px;margin:0 auto;width:100%}.coll .cap{max-width:520px;margin:0 auto;width:100%}}
+
+
+/* Shared door image card for homepage category covers and catalogue designs */
+.door-card-image{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:3/4;padding:16px;overflow:hidden;background:radial-gradient(ellipse at center,#1d3540 0%,#0e1a22 100%);box-shadow:0 20px 34px -22px #000;border:1px solid transparent;transition:border-color .35s ease,box-shadow .35s ease}
+.door-card-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:0;transform:none!important;filter:drop-shadow(0 14px 10px rgba(0,0,0,.42));transition:transform .45s ease}
+.fam:hover .door-card-image,.fam:focus-visible .door-card-image,.dc:hover .door-card-image,.dc:focus-visible .door-card-image{border-color:#16a9b9;box-shadow:0 0 0 1px rgba(22,169,185,.16),0 20px 34px -22px #000}
+.fam:hover .door-card-image img,.fam:focus-visible .door-card-image img,.dc:hover .door-card-image img,.dc:focus-visible .door-card-image img{transform:scale(1.04)!important}
+.homecat .fam .fi{display:contents}
+.homecat .fam .door-card-image{flex:none}
+.gal .grid{max-width:1440px;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.gal .dc{display:flex;min-width:0;height:100%;flex-direction:column;text-align:left;background:#101e27;border:1px solid transparent;padding:0;transition:border-color .3s ease,box-shadow .3s ease}
+.gal .dc:hover,.gal .dc:focus-visible{border-color:#16a9b9;box-shadow:0 0 0 1px rgba(22,169,185,.16),0 18px 38px -28px #000}
+.gal .dc .door-card-image{flex:none}
+.gal .door-card-caption{display:flex;flex:1;flex-direction:column;gap:4px;padding:12px 13px 14px;color:#f4efe3}
+.gal .door-card-caption b{font:400 clamp(16px,1.4vw,20px)/1.15 "Cormorant Garamond",Georgia,serif;letter-spacing:0;color:#f4efe3}
+.gal .door-card-caption small{font:300 11px/1.4 Jost,sans-serif;letter-spacing:.04em;color:#aebbc0}
+.gal .chips{max-width:1440px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+.gal .chips button{flex:none;white-space:nowrap}
+.lb #lbi{width:min(40vw,440px);height:min(78vh,760px);object-fit:contain;background:radial-gradient(ellipse at center,#1d3540 0%,#0e1a22 100%);padding:18px;box-shadow:0 30px 80px #000}
+.lb .go.whatsapp{background:#16a9b9;color:#04161a}
+@media(max-width:900px){.gal .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:600px){.gal .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.gal .door-card-image{padding:12px}.gal .door-card-caption{padding:10px}.gal .door-card-caption b{font-size:16px}.gal .door-card-caption small{font-size:10px}.lb #lbi{width:min(76vw,360px);height:48svh;padding:12px}.lb .meta{width:100%}.lb .row2{justify-content:center;flex-wrap:wrap}.lb .go{padding:0 16px;font-size:10px}}
