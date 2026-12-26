@@ -11,10 +11,10 @@ const FAMS=[
  ["god",G.god,"Single Door 25","single-doors-god-designs"],
  ["double",G.double,"Double Door 05","double-doors"],
  ["plank",G.plank,"Plank Door 01","plank-doors"],
- ["membrane",G.membrane,null,""],
- ["texture",G.texture,null,""],
+ ["membrane",G.membrane,"CW-002",""],
+ ["texture",G.texture,"CW-073",""],
  ["digital",G.digital,"KD-05",""],
- ["glass",G.glass,null,""],
+ ["glass",G.glass,"W-06",""],
  ["windows","Windows & Jali Glass","W-13",""]
 ];
 const STATIC=window.CW_ITEMS||[];
