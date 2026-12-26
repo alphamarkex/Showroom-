@@ -5,7 +5,18 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&
 const G={membrane:"Membrane Doors",texture:"Texture Doors",double:"Double Doors",digital:"Digital Doors",glass:"Glass Doors",window:"Solid Wood Windows",jali:"Jali & Glass Windows",plain:"Single Doors – Plain Panel",carved:"Single Doors – Carved & Designer",god:"Single Doors – God Designs",plank:"Plank Doors"};
 const GD={membrane:"Pure in look and feel, with smooth, clean surfaces pressed with elegant carved patterns.",texture:"Deep, tactile grain textures in rich tones, from honey teak to dark wenge.",double:"Grand twin-leaf entrances for main doors, pooja rooms and wide openings.",digital:"Vivid printed designs, from florals and abstracts to devotional art, sealed under a lasting finish.",glass:"Wooden doors with frosted glass panels that let soft light flow between rooms.",window:"Solid wood window frames in classic and arched styles.",jali:"Windows and doors combining fine jali mesh with glass for light, air and privacy.",plain:"Clean single-door designs with simple, elegant panel detailing.",carved:"Decorative single doors with carved and designer patterns.",god:"Single-door designs featuring devotional artwork.",plank:"Classic plank-style doors."};
 const SPEC={membrane:[["Material","100% seasoned, treated wood"],["Surface","Membrane pressed"],["Sizes","Made to measure"]],texture:[["Material","100% seasoned, treated wood"],["Surface","Textured grain finish"],["Sizes","Made to measure"]],double:[["Leaves","Twin"],["Material","Seasoned, treated wood"],["Use","Main doors, pooja rooms"]],digital:[["Print","High-definition digital"],["Finish","Sealed, lasting coat"],["Sizes","Made to measure"]],glass:[["Glass","Frosted panels"],["Frame","Solid wood"],["Sizes","Made to measure"]],window:[["Frame","Solid wood"],["Styles","Classic and arched"],["Sizes","Made to measure"]],jali:[["Panel","Jali mesh with glass"],["Frame","Solid wood"],["Sizes","Made to measure"]],plain:[["Type","Single door"],["Design","Plain panel"],["Sizes","Made to measure"]],carved:[["Type","Single door"],["Design","Carved / designer"],["Sizes","Made to measure"]],god:[["Type","Single door"],["Design","Devotional artwork"],["Sizes","Made to measure"]],plank:[["Type","Plank door"],["Sizes","Made to measure"]]};
-const FAMS=[["membrane","Membrane Doors","cat_membrane"],["texture","Texture Doors","cat_texture"],["plain",G.plain,""],["carved",G.carved,""],["god",G.god,""],["double","Double Doors","cat_double"],["plank",G.plank,""],["digital","Digital Doors","cat_digital2"],["glass","Glass Doors","cat_glass"],["windows","Windows & Jali Glass","cat_jali"]];
+const FAMS=[
+ ["plain",G.plain,"Single Door 03","single-doors-plain-panel"],
+ ["carved",G.carved,"Single Door 47","single-doors-carved-designer"],
+ ["god",G.god,"Single Door 25","single-doors-god-designs"],
+ ["double",G.double,"Double Door 05","double-doors"],
+ ["plank",G.plank,"Plank Door 01","plank-doors"],
+ ["membrane",G.membrane,null,""],
+ ["texture",G.texture,null,""],
+ ["digital",G.digital,null,""],
+ ["glass",G.glass,null,""],
+ ["windows","Windows & Jali Glass",null,""]
+];
 const STATIC=window.CW_ITEMS||[];
 const EXTRA=window.CW_EXTRA_ITEMS||[];
 let items=STATIC.map(([c,g])=>({c,g,n:"",d:"",img:`img/cat/${c}.jpg`})).concat(EXTRA);
@@ -70,7 +81,18 @@ fetch('api/settings.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.rejec
  if($('sNote'))$('sNote').hidden=true}).catch(()=>{});
 
 /* ---------- home: family cards ---------- */
-if($('fams')){const draw=()=>{$('fams').innerHTML=FAMS.map(([k,n,img])=>{const sample=items.find(x=>famOf(k).includes(x.g));const src=sample?sample.img:(img?`img/${img}.jpg`:'');return `<a class="fam rv" href="catalogue.html#${k}"><span class="fi">${src?`<img src="${esc(src)}" alt="${esc(n)}" loading="lazy">`:''}</span><span class="fb"><b>${esc(n)}</b><small>${countOf(k)} designs</small><i>→</i></span></a>`}).join('');watch()};draw();live().then(draw)}
+if($('fams')){const draw=()=>{
+ const active=FAMS.filter(([k])=>countOf(k)>0);
+ $('fams').innerHTML=active.map(([k,n,cover])=>{
+  const sample=(cover&&items.find(x=>String(x.c).toLowerCase()===cover.toLowerCase()))||items.find(x=>famOf(k).includes(x.g));
+  const src=sample?sample.img:'';
+  return `<a class="fam rv" href="catalogue.html#${k}"><span class="fi">${src?`<img src="${esc(src)}" alt="${esc(n)}" loading="lazy" decoding="async">`:''}</span><span class="fb"><b>${esc(n)}</b><small>${countOf(k)} designs</small><i aria-hidden="true">→</i></span></a>`;
+ }).join('');
+ const total=active.reduce((sum,[k])=>sum+countOf(k),0);
+ const subtitle=$('collectionSubtitle');
+ if(subtitle)subtitle.textContent=active.length===10&&total>300?'Ten families of doors and windows, over 300 designs':`${active.length} families of doors and windows, ${total} designs and counting`;
+ watch();
+};draw();live().then(draw)}
 
 /* ---------- collection page ---------- */
 if($('pcs')){const meta={membrane:[["Codes","CW-002 to CW-072"],["Finish","Membrane pressed"]],texture:[["Codes","CW-073 to CW-108"],["Surface","Textured grain"]],double:[["Codes","CW-109 to CW-120"],["Leaves","Twin"]],digital:[["Codes","KD-02 to KD-49"],["Print","High-definition"]],glass:[["Codes","W-06 to W-10"],["Glass","Frosted"]],windows:[["Codes","W-01 to W-05, W-11 to W-15"],["Types","Solid wood, jali & glass"]]};
