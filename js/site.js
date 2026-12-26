@@ -95,9 +95,21 @@ if($('fams')){const draw=()=>{
 };draw();live().then(draw)}
 
 /* ---------- collection page ---------- */
-if($('pcs')){const meta={membrane:[["Codes","CW-002 to CW-072"],["Finish","Membrane pressed"]],texture:[["Codes","CW-073 to CW-108"],["Surface","Textured grain"]],double:[["Codes","CW-109 to CW-120"],["Leaves","Twin"]],digital:[["Codes","KD-02 to KD-49"],["Print","High-definition"]],glass:[["Codes","W-06 to W-10"],["Glass","Frosted"]],windows:[["Codes","W-01 to W-05, W-11 to W-15"],["Types","Solid wood, jali & glass"]]};
- const draw=()=>{$('pcs').innerHTML=FAMS.map(([k,n,img],i)=>{const sample=items.find(x=>famOf(k).includes(x.g));const src=sample?sample.img:(img?`img/${img}.jpg`:'');return `<article class="pc"><div class="fr rv"><div class="ph">${src?`<img src="${esc(src)}" alt="${esc(n)}" loading="lazy" decoding="async">`:''}</div></div>
- <div class="cap rv"><div class="no">No. 0${i+1}</div><h3>${esc(n)}</h3><p>${GD[k==='windows'?'jali':k]}</p><div class="spec"><span>Designs <b>${countOf(k)}</b></span>${(meta[k]||[]).map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('')}</div><a class="more" href="catalogue.html#${k}">VIEW ALL DESIGNS →</a></div></article>`}).join('');watch()};
+if($('pcs')){const meta={membrane:[["Finish","Membrane pressed"]],texture:[["Surface","Textured grain"]],double:[["Leaves","Twin"]],digital:[["Print","High-definition"]],glass:[["Glass","Frosted"]],windows:[["Types","Solid wood, jali & glass"]]};
+ const draw=()=>{
+  const active=FAMS.filter(([k])=>countOf(k)>0);
+  $('pcs').innerHTML=active.map(([k,n,cover],i)=>{
+   const sample=(cover&&items.find(x=>String(x.n||"").toLowerCase()===cover.toLowerCase()))||items.find(x=>famOf(k).includes(x.g));
+   const src=sample?sample.img:'';
+   const total=countOf(k);
+   return `<article class="pc"><div class="fr rv"><div class="ph">${src?`<img src="${esc(src)}" alt="${esc(n)}" loading="lazy" decoding="async">`:''}</div></div>
+    <div class="cap rv"><div class="no">No. ${String(i+1).padStart(2,'0')}</div><h3>${esc(n)}</h3><p>${GD[k==='windows'?'jali':k]}</p><div class="spec"><span>Designs <b>${total}</b></span>${(meta[k]||[]).map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('')}</div><a class="more" href="catalogue.html#${k}">VIEW ALL DESIGNS →</a></div></article>`;
+  }).join('');
+  const subtitle=$('collectionSubtitle');
+  const total=active.reduce((sum,[k])=>sum+countOf(k),0);
+  if(subtitle)subtitle.textContent=active.length===10&&total>300?'Ten families of doors and windows, over 300 designs':`${active.length} families of doors and windows, ${total} designs and counting`;
+  watch();
+ };
  draw();live().then(draw)}
 
 /* ---------- catalogue page ---------- */
