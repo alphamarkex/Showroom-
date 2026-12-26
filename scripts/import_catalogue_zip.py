@@ -4,7 +4,6 @@ from pathlib import Path
 from zipfile import ZipFile
 import json
 import re
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 UPLOADS = ROOT / "uploads" / "catalogue"
@@ -85,7 +84,7 @@ def main():
             key=lambda p: p.name.lower(),
         )
         for index, path in enumerate(files, 1):
-            match = re.search(r"(\\d+)", path.stem)
+            match = re.search(r"(\d+)", path.stem)
             number = match.group(1).zfill(2) if match else str(index).zfill(2)
             code = f"{prefix}-{number}"
             items.append({
