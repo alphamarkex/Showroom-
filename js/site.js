@@ -74,10 +74,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 /* ---------- showroom details from the admin panel ---------- */
 fetch('api/settings.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!d||typeof d!=='object')return;
  const set=(id,v)=>{if(v&&$(id))$(id).textContent=v};
- const showroomAddress="S.14/81-A-4-1-B, Maldahiya, Ground Floor, Front of Singh Medical & Research Centre, Varanasi, Uttar Pradesh – 221002.";
+ const showroomAddress="Camwood Showroom, S 14/81A, 4-1B, Maldahiya Rd, opposite Singh Medical Hospital, Teliyabag, Varanasi, Uttar Pradesh 221002";
  const showroomHours='Monday – Saturday, 10:00 AM – 9:00 PM';
  const showroomPhone='9580466287';
- set('sAddr',showroomAddress);set('sHours',showroomHours);set('sPhone','9580466287 · 9555375633 · 0542-4068679');set('fPhone',showroomPhone);set('fAddr',showroomAddress);
+ set('sAddr',showroomAddress);set('sHours',showroomHours);set('sPhone','9580466287 · 0542-4068679');set('fPhone',showroomPhone);set('fAddr',showroomAddress);
  const tel=String(d.phone||'').replace(/[^\d+]/g,'');if(tel)document.querySelectorAll('[data-tel]').forEach(a=>a.href='tel:'+tel);
  const wa=String(d.whatsapp||'').replace(/\D/g,'');if(wa){document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+wa;a.hidden=false});if($('sWaBox'))$('sWaBox').hidden=false;if($('sWa'))$('sWa').href='https://wa.me/'+wa}
  if($('sNote'))$('sNote').hidden=true}).catch(()=>{});
