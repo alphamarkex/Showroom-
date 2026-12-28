@@ -251,6 +251,7 @@ footer.ft{background:#060d12;padding:clamp(56px,7vw,90px) max(5vw,18px) 30px;col
 
 /* One shared, edge-safe image frame used by homepage, collection and catalogue. */
 .door-box{
+  display:block;
   position:relative;
   width:100%;
   aspect-ratio:3 / 4;
