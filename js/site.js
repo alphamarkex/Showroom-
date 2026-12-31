@@ -41,7 +41,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));watch();
 
 /* ---------- loading screen (home) ---------- */
-if($('pre')){const bar=$('barI'),srcs=['showroom','inside'].map(n=>`img/${n}.jpg`);let got=0;const t0=Date.now();
+if($('pre')){const bar=$('barI'),srcs=['img/file_0000000052389210a9a7b5a2d4d1a56a.png','img/file_0000000069d09210a4e568c5bc2a7303.png'];let got=0;const t0=Date.now();
  const finish=()=>{bar.style.width='100%';setTimeout(()=>$('pre').classList.add('done'),450)};
  const step=()=>{got++;bar.style.width=(got/(srcs.length+1)*100)+'%';if(got===srcs.length+1)setTimeout(finish,Math.max(0,1400-(Date.now()-t0)))};
  srcs.forEach(u=>{const im=new Image();im.onload=im.onerror=()=>(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(step);im.src=u});
