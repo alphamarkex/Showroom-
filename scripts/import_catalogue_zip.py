@@ -169,6 +169,13 @@ def main():
                 target.write_bytes(zf.read(info))
                 imported += 1
 
+    # Repair a literal escaped newline left by older importer versions.
+    product_manifest = ROOT / "products.json"
+    if product_manifest.exists():
+        current = product_manifest.read_text(encoding="utf-8")
+        if current.endswith("\\\\n"):
+            product_manifest.write_text(current[:-2] + "\n", encoding="utf-8")
+
     # If the uploader expanded the ZIP into folders and omitted products.json,
     # build the same manifest from those uploaded image files.
     product_manifest = ROOT / "products.json"
@@ -185,7 +192,7 @@ def main():
                     "name": product_name(slug, stem),
                     "image": f"images/{slug}/{rel}",
                 })
-        product_manifest.write_text(json.dumps(products, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        product_manifest.write_text(json.dumps(products, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Generated products.json with {len(products)} products from uploaded folders.")
 
     items = []
