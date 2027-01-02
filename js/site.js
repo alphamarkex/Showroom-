@@ -2,8 +2,8 @@
 {
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
-const G={membrane:"Membrane Doors",texture:"Texture Doors",double:"Double Doors",digital:"Digital Doors",glass:"Glass Doors",window:"Solid Wood Windows",jali:"Jali & Glass Windows",plain:"Single Doors – Plain Panel",carved:"Single Doors – Carved & Designer",god:"Single Doors – God Designs",plank:"Plank Doors"};
-const GD={membrane:"Pure in look and feel, with smooth, clean surfaces pressed with elegant carved patterns.",texture:"Deep, tactile grain textures in rich tones, from honey teak to dark wenge.",double:"Grand twin-leaf entrances for main doors, pooja rooms and wide openings.",digital:"Vivid printed designs, from florals and abstracts to devotional art, sealed under a lasting finish.",glass:"Wooden doors with frosted glass panels that let soft light flow between rooms.",window:"Solid wood window frames in classic and arched styles.",jali:"Windows and doors combining fine jali mesh with glass for light, air and privacy.",plain:"Clean single-door designs with simple, elegant panel detailing.",carved:"Decorative single doors with carved and designer patterns.",god:"Single-door designs featuring devotional artwork.",plank:"Classic plank-style doors."};
+const G={membrane:"Membrane Doors",texture:"Texture Doors",double:"Double Doors",digital:"Digital Doors",glass:"Glass Doors",window:"Solid Wood Windows",jali:"Jali & Glass Windows",plain:"Single Doors – Plain Panel",carved:"Single Doors – Carved & Designer",god:"Single Doors – God Designs",plank:"Plank Doors","pvc-doors-with-frame":"PVC Doors with Frame","fiber-window-sets-frb":"Fiber Window Sets (FRB)","fiber-windows-frb":"Fiber Windows (FRB)","sagwan-doors":"Sagwan Doors","cnc-sagwan-doors":"CNC Sagwan Doors","membrane-glass-doors":"Membrane Glass Doors","membrane-double-jali-doors":"Membrane Double Jali Doors","plywood":"Plywood"};
+const GD={membrane:"Pure in look and feel, with smooth, clean surfaces pressed with elegant carved patterns.",texture:"Deep, tactile grain textures in rich tones, from honey teak to dark wenge.",double:"Grand twin-leaf entrances for main doors, pooja rooms and wide openings.",digital:"Vivid printed designs, from florals and abstracts to devotional art, sealed under a lasting finish.",glass:"Wooden doors with frosted glass panels that let soft light flow between rooms.",window:"Solid wood window frames in classic and arched styles.",jali:"Windows and doors combining fine jali mesh with glass for light, air and privacy.",plain:"Clean single-door designs with simple, elegant panel detailing.",carved:"Decorative single doors with carved and designer patterns.",god:"Single-door designs featuring devotional artwork.",plank:"Classic plank-style doors.","pvc-doors-with-frame":"PVC doors with matching frames in wood-grain and decorative finishes.","fiber-window-sets-frb":"Complete FRB fibre window sets in coordinated styles.","fiber-windows-frb":"Individual FRB fibre window designs and matching panels.","sagwan-doors":"Carved and classic Sagwan wooden door designs.","cnc-sagwan-doors":"Precision CNC-cut Sagwan door designs.","membrane-glass-doors":"Membrane-finish doors with decorative glass details.","membrane-double-jali-doors":"Membrane doors with double jali detailing.","plywood":"Plywood and board products."};
 const SPEC={membrane:[["Material","100% seasoned, treated wood"],["Surface","Membrane pressed"],["Sizes","Made to measure"]],texture:[["Material","100% seasoned, treated wood"],["Surface","Textured grain finish"],["Sizes","Made to measure"]],double:[["Leaves","Twin"],["Material","Seasoned, treated wood"],["Use","Main doors, pooja rooms"]],digital:[["Print","High-definition digital"],["Finish","Sealed, lasting coat"],["Sizes","Made to measure"]],glass:[["Glass","Frosted panels"],["Frame","Solid wood"],["Sizes","Made to measure"]],window:[["Frame","Solid wood"],["Styles","Classic and arched"],["Sizes","Made to measure"]],jali:[["Panel","Jali mesh with glass"],["Frame","Solid wood"],["Sizes","Made to measure"]],plain:[["Type","Single door"],["Design","Plain panel"],["Sizes","Made to measure"]],carved:[["Type","Single door"],["Design","Carved / designer"],["Sizes","Made to measure"]],god:[["Type","Single door"],["Design","Devotional artwork"],["Sizes","Made to measure"]],plank:[["Type","Plank door"],["Sizes","Made to measure"]]};
 const FAMS=[
  ["plain",G.plain,"Single Door 03","single-doors-plain-panel"],
@@ -15,7 +15,15 @@ const FAMS=[
  ["texture",G.texture,"CW-073",""],
  ["digital",G.digital,"KD-05",""],
  ["glass",G.glass,"W-06",""],
- ["windows","Windows & Jali Glass","W-13",""]
+ ["windows","Windows & Jali Glass","W-13",""],
+ ["pvc-doors-with-frame",G["pvc-doors-with-frame"],"Greenply Commandoo Mahogany Wood 108",""],
+ ["fiber-window-sets-frb",G["fiber-window-sets-frb"],"Blue Glass Set of Three",""],
+ ["fiber-windows-frb",G["fiber-windows-frb"],"Blue Glass Arch Left",""],
+ ["sagwan-doors",G["sagwan-doors"],"Ganesh Carved",""],
+ ["cnc-sagwan-doors",G["cnc-sagwan-doors"],"Sunburst Carved",""],
+ ["membrane-glass-doors",G["membrane-glass-doors"],"Pooja Om Swastik Kalash",""],
+ ["membrane-double-jali-doors",G["membrane-double-jali-doors"],"Wood Finish Jali Window",""],
+ ["plywood",G.plywood,"Cam Wood Marine BWP",""]
 ];
 const STATIC=window.CW_ITEMS||[];
 const EXTRA=window.CW_EXTRA_ITEMS||[];
@@ -24,10 +32,17 @@ const famOf=f=>f==='windows'?['window','jali']:[f];
 const countOf=f=>items.filter(x=>famOf(f).includes(x.g)).length;
 const imageCard=(src,alt,variant="")=>`<span class="door-box${variant?` ${variant}`:""}">${src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`:``}</span>`;
 const familyLabel=g=>G[g]||(g==="window"||g==="jali"?"Windows & Jali Glass":String(g||"").replace(/^./,s=>s.toUpperCase()));
+const categorySlug=v=>String(v||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 let liveDone=null;
-const live=()=>liveDone||(liveDone=fetch('api/products.php',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+const live=()=>liveDone||(liveDone=Promise.all([
+ fetch('api/products.php',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+ fetch('products.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])
+]).then(([d,products])=>{
   if(d&&Array.isArray(d.products)&&d.products.length)items=d.products.filter(p=>G[p.family]).map(p=>({c:String(p.code),g:p.family,n:String(p.name||''),d:String(p.description||''),img:String(p.image||'')})).concat(EXTRA);
-  return items}).catch(()=>items));
+  const added=(Array.isArray(products)?products:[]).map((p,i)=>({c:"NEW-"+String(i+1).padStart(3,"0"),g:categorySlug(p.category),n:String(p.name||""),d:"",img:String(p.image||""),catalogueOnly:true}));
+  items=items.concat(added);
+  return items
+}));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const codeRe=/^[A-Z0-9][A-Z0-9-]{0,39}$/;
 
@@ -117,7 +132,7 @@ if($('pcs')){const meta={membrane:[["Finish","Membrane pressed"]],texture:[["Sur
 /* ---------- catalogue page ---------- */
 let list=[],li=0;
 if($('grid')){
- const F=[["membrane","Membrane"],["texture","Texture"],["plain","Single – Plain Panel"],["carved","Single – Carved & Designer"],["god","Single – God Designs"],["double","Double"],["plank","Plank Doors"],["digital","Digital"],["glass","Glass Doors"],["windows","Windows & Jali"]];
+ const F=[["membrane","Membrane"],["texture","Texture"],["plain","Single – Plain Panel"],["carved","Single – Carved & Designer"],["god","Single – God Designs"],["double","Double"],["plank","Plank Doors"],["digital","Digital"],["glass","Glass Doors"],["windows","Windows & Jali"],["pvc-doors-with-frame",G["pvc-doors-with-frame"]],["fiber-window-sets-frb",G["fiber-window-sets-frb"]],["fiber-windows-frb",G["fiber-windows-frb"]],["sagwan-doors",G["sagwan-doors"]],["cnc-sagwan-doors",G["cnc-sagwan-doors"]],["membrane-glass-doors",G["membrane-glass-doors"]],["membrane-double-jali-doors",G["membrane-double-jali-doors"]],["plywood",G.plywood]];
  const inF=(x,f)=>f==='all'||famOf(f).includes(x.g), fromHash=()=>{const h=location.hash.slice(1);return h==='all'||F.some(([k])=>k===h)?h:'all'};
  let flt=fromHash(),shown=24,waNumber="";
  const title=()=>{const f=F.find(([k])=>k===flt);if($('catTitle'))$('catTitle').innerHTML=flt==='all'?'The <span class="scr">Catalogue</span>':esc(f?f[1]:familyLabel(flt))};
@@ -129,7 +144,7 @@ if($('grid')){
  addEventListener('hashchange',()=>{const f=fromHash();if(f!==flt){flt=f;shown=24;chips();draw()}});
  $('more').onclick=()=>{shown+=24;draw()};chips();draw();live().then(()=>{chips();draw()});
  const lb=$('lb');
- const show=i=>{li=(i+list.length)%list.length;const x=list[li];$('lbi').src=x.img;$('lbi').alt=x.n||x.c;$('lbc').textContent=x.n||x.c;$('lbg').textContent=familyLabel(x.g);$('lbd').textContent=x.d||GD[x.g]||'';$('lbe').href='contact.html#'+encodeURIComponent(x.c);$('lbv').href='product.html#'+encodeURIComponent(x.c);const wa=$('lbwa');if(wa){wa.href=waNumber?'https://wa.me/'+waNumber+'?text='+encodeURIComponent('Hi, I am interested in '+(x.n||x.c)+' ('+x.c+'). Please share details and pricing.'):'#';wa.hidden=!waNumber}};
+ const show=i=>{li=(i+list.length)%list.length;const x=list[li];$('lbi').src=x.img;$('lbi').alt=x.n||x.c;$('lbc').textContent=x.n||x.c;$('lbg').textContent=familyLabel(x.g);$('lbd').textContent=x.d||GD[x.g]||'';$('lbe').href='contact.html#'+encodeURIComponent(x.c);$('lbv').href='product.html#'+encodeURIComponent(x.c);$('lbv').hidden=!!x.catalogueOnly;const wa=$('lbwa');if(wa){wa.href=waNumber?'https://wa.me/'+waNumber+'?text='+encodeURIComponent('Hi, I am interested in '+(x.n||x.c)+' ('+x.c+'). Please share details and pricing.'):'#';wa.hidden=!waNumber}};
  $('grid').addEventListener('click',e=>{const b=e.target.closest('.dc');if(!b)return;show(+b.dataset.i);lb.classList.add('open');if(lenis)lenis.stop();$('lbx').focus()});
  const close=()=>{lb.classList.remove('open');if(lenis)lenis.start()};$('lbx').onclick=close;$('lbp').onclick=()=>show(li-1);$('lbn').onclick=()=>show(li+1);lb.addEventListener('click',e=>{if(e.target===lb)close()});
  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
