@@ -90,6 +90,31 @@ def main():
                 (target_dir / filename).write_bytes(zf.read(info))
                 imported += 1
 
+    # New-style catalogue archives keep products.json and image paths
+    # exactly as supplied (for example images/pvc-doors/design.jpg).
+    for archive in archives:
+        with ZipFile(archive) as zf:
+            names = set(zf.namelist())
+            if "products.json" not in names:
+                continue
+            products = json.loads(zf.read("products.json").decode("utf-8"))
+            (ROOT / "products.json").write_text(
+                json.dumps(products, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            for info in zf.infolist():
+                rel = info.filename.replace("\\", "/")
+                if info.is_dir() or not rel.startswith("images/"):
+                    continue
+                target = (ROOT / rel).resolve()
+                if ROOT.resolve() not in target.parents:
+                    continue
+                if target.suffix.lower() not in IMAGE_EXTS:
+                    continue
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(zf.read(info))
+                imported += 1
+
     items = []
     for folder, (family, prefix) in CATEGORIES.items():
         directory = DEST / folder
