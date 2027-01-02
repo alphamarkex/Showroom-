@@ -35,6 +35,34 @@ CATEGORY_ALIASES = {
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
 
+# Product folders uploaded directly through GitHub's web uploader. These retain
+# the image paths referenced by products.json (images/<folder>/<filename>).
+PRODUCT_CATEGORIES = {
+    "pvc-doors": "PVC Doors with Frame",
+    "fiber-window-sets": "Fiber Window Sets (FRB)",
+    "fiber-windows": "Fiber Windows (FRB)",
+    "sagwan-doors": "Sagwan Doors",
+    "cnc-sagwan-doors": "CNC Sagwan Doors",
+    "membrane-glass-doors": "Membrane Glass Doors",
+    "membrane-jali-doors": "Membrane Double Jali Doors",
+    "plywood": "Plywood",
+}
+
+def product_name(folder, stem):
+    words = stem.replace("_", "-").split("-")
+    if folder == "pvc-doors" and words and words[0].lower() == "greenply":
+        return " ".join(w.capitalize() if not re.fullmatch(r"[a-zA-Z]+\\d+", w) else w.upper() for w in words)
+    if folder == "pvc-doors" and words and words[0].lower() == "jains":
+        words = ["Jain's"] + words[1:]
+    out = []
+    for word in words:
+        if re.fullmatch(r"[a-zA-Z]+\\d+", word) or re.fullmatch(r"[a-zA-Z]+-?\\d+", word):
+            out.append(word.upper())
+        else:
+            out.append(word.capitalize())
+    return " ".join(out)
+
+
 
 def safe_name(name):
     return Path(name).name
@@ -90,6 +118,24 @@ def main():
                 (target_dir / filename).write_bytes(zf.read(info))
                 imported += 1
 
+    # Copy new product-category folders uploaded directly to uploads/catalogue/
+    # into /images so the exact paths in products.json resolve on the website.
+    direct_product_folders = []
+    for folder in sorted(p for p in UPLOADS.iterdir() if p.is_dir()):
+        slug = normalize_folder(folder.name)
+        if slug not in PRODUCT_CATEGORIES:
+            continue
+        direct_product_folders.append((slug, folder))
+        target_root = ROOT / "images" / slug
+        for source in sorted(folder.rglob("*")):
+            if not source.is_file() or source.suffix.lower() not in IMAGE_EXTS or source.name.startswith("."):
+                continue
+            relative = source.relative_to(folder)
+            target = target_root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(source.read_bytes())
+            imported += 1
+
     # New-style catalogue archives keep products.json and image paths
     # exactly as supplied (for example images/pvc-doors/design.jpg).
     for archive in archives:
@@ -114,6 +160,25 @@ def main():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(zf.read(info))
                 imported += 1
+
+    # If the uploader expanded the ZIP into folders and omitted products.json,
+    # build the same manifest from those uploaded image files.
+    product_manifest = ROOT / "products.json"
+    if not product_manifest.exists() and direct_product_folders:
+        products = []
+        for slug, folder in direct_product_folders:
+            for path in sorted(folder.rglob("*")):
+                if not path.is_file() or path.suffix.lower() not in IMAGE_EXTS or path.name.startswith("."):
+                    continue
+                rel = path.relative_to(folder).as_posix()
+                stem = path.stem
+                products.append({
+                    "category": PRODUCT_CATEGORIES[slug],
+                    "name": product_name(slug, stem),
+                    "image": f"images/{slug}/{rel}",
+                })
+        product_manifest.write_text(json.dumps(products, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        print(f"Generated products.json with {len(products)} products from uploaded folders.")
 
     items = []
     for folder, (family, prefix) in CATEGORIES.items():
