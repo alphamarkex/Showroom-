@@ -50,18 +50,26 @@ PRODUCT_CATEGORIES = {
 
 def product_name(folder, stem):
     words = stem.replace("_", "-").split("-")
-    if folder == "pvc-doors" and words and words[0].lower() == "greenply":
-        return " ".join(w.capitalize() if not re.fullmatch(r"[a-zA-Z]+\\d+", w) else w.upper() for w in words)
     if folder == "pvc-doors" and words and words[0].lower() == "jains":
         words = ["Jain's"] + words[1:]
+    if folder == "pvc-doors" and words and words[0].lower() == "greenply":
+        return " ".join(w.capitalize() if not re.fullmatch(r"\\d+", w) else w for w in words)
     out = []
-    for word in words:
-        if re.fullmatch(r"[a-zA-Z]+\\d+", word) or re.fullmatch(r"[a-zA-Z]+-?\\d+", word):
+    i = 0
+    while i < len(words):
+        word = words[i]
+        if word.lower() in {"d", "pd"} and i + 1 < len(words) and words[i + 1].isdigit():
+            out.append(word.upper() + "-" + words[i + 1])
+            i += 2
+            continue
+        if word.lower() in {"wb", "bwp", "cnc", "frb"}:
             out.append(word.upper())
+        elif word.isdigit():
+            out.append(word)
         else:
             out.append(word.capitalize())
+        i += 1
     return " ".join(out)
-
 
 
 def safe_name(name):
