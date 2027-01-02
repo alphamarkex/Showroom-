@@ -173,7 +173,7 @@ def main():
     product_manifest = ROOT / "products.json"
     if product_manifest.exists():
         current = product_manifest.read_text(encoding="utf-8")
-        if current.endswith("\\\\n"):
+        if current.endswith("\\n"):
             product_manifest.write_text(current[:-2] + "\n", encoding="utf-8")
 
     # If the uploader expanded the ZIP into folders and omitted products.json,
